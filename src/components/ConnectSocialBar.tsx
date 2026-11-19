@@ -294,7 +294,7 @@ export const ConnectSocialBar: React.FC<ConnectSocialBarProps> = ({ config }) =>
   return (
     <div
       id="connect-socials-wrapper"
-      className="flex flex-col items-center justify-center py-2 select-none"
+      className="flex flex-col items-center justify-center pt-2.5 pb-1.5 select-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => {
         setIsPaused(false);
@@ -302,12 +302,12 @@ export const ConnectSocialBar: React.FC<ConnectSocialBarProps> = ({ config }) =>
       }}
     >
       {/* Small subtle label */}
-      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5A7A98] mb-1.5 opacity-80 flex items-center gap-1.5">
+      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5A7A98] mb-2 opacity-80 flex items-center gap-1.5">
         <span className="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] animate-pulse" />
         <span>CONNECT WITH RUSSELL</span>
       </span>
 
-      {/* Row of Square Rounded Corner Flip Tiles */}
+      {/* Row of Square Rounded Corner Flip Tiles with Wave Jump */}
       <div
         className="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap"
         role="navigation"
@@ -317,70 +317,79 @@ export const ConnectSocialBar: React.FC<ConnectSocialBarProps> = ({ config }) =>
           // A tile is flipped if the global cycle is flipped OR if specifically hovered
           const tileFlipped = hoveredIdx === idx ? true : isFlipped;
 
-          // Cascade wave delay when flipping automatically
+          // Cascade wave delay when flipping and jumping automatically
           const waveDelay = `${idx * 80}ms`;
+          const jumpWaveDelay = `${idx * 110}ms`;
 
           return (
-            <a
+            <div
               key={item.id || `${item.letter}-${idx}`}
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${item.letter} - ${item.label}`}
-              title={`${item.label} (${item.url})`}
-              onMouseEnter={() => setHoveredIdx(idx)}
-              onMouseLeave={() => setHoveredIdx(null)}
-              className="group relative block w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 focus:outline-hidden focus:ring-2 focus:ring-[#0EA5E9] rounded-xl sm:rounded-2xl transition-transform duration-200 hover:scale-108 active:scale-95"
+              className="animate-connect-wave"
               style={{
-                perspective: '1000px',
+                animationDelay: jumpWaveDelay,
+                animationPlayState: isPaused ? 'paused' : 'running',
               }}
             >
-              {/* Inner 3D Flipping Card */}
-              <div
-                className="w-full h-full relative transition-transform duration-600 rounded-xl sm:rounded-2xl shadow-xs group-hover:shadow-lg"
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${item.letter} - ${item.label}`}
+                title={`${item.label} (${item.url})`}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onMouseLeave={() => setHoveredIdx(null)}
+                className="group relative block w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 focus:outline-hidden focus:ring-2 focus:ring-[#0EA5E9] rounded-xl sm:rounded-2xl transition-all duration-200 hover:-translate-y-1.5 hover:scale-108 active:scale-95"
                 style={{
-                  transformStyle: 'preserve-3d',
-                  transform: tileFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  transitionDelay: hoveredIdx === idx ? '0ms' : waveDelay,
+                  perspective: '1000px',
                 }}
               >
-                {/* ---------------- FRONT FACE: The Letter (C, O, N, N, E, C, T) ---------------- */}
+                {/* Inner 3D Flipping Card */}
                 <div
-                  className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl bg-gradient-to-br from-white via-[#F4F8FB] to-[#E0F2FE] border border-[#BCD5E6] flex items-center justify-center font-urbanist font-black text-lg sm:text-xl text-[#1E3A5F] group-hover:text-[#0EA5E9] group-hover:border-[#0EA5E9]/50 transition-colors"
+                  className="w-full h-full relative transition-transform duration-600 rounded-xl sm:rounded-2xl shadow-xs group-hover:shadow-lg"
                   style={{
-                    backfaceVisibility: 'hidden',
-                    WebkitBackfaceVisibility: 'hidden',
+                    transformStyle: 'preserve-3d',
+                    transform: tileFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                    transitionDelay: hoveredIdx === idx ? '0ms' : waveDelay,
                   }}
                 >
-                  <span className="drop-shadow-xs">{item.letter}</span>
+                  {/* ---------------- FRONT FACE: The Letter (C, O, N, N, E, C, T) ---------------- */}
+                  <div
+                    className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl bg-gradient-to-br from-white via-[#F4F8FB] to-[#E0F2FE] border border-[#BCD5E6] flex items-center justify-center font-urbanist font-black text-lg sm:text-xl text-[#1E3A5F] group-hover:text-[#0EA5E9] group-hover:border-[#0EA5E9]/50 transition-colors"
+                    style={{
+                      backfaceVisibility: 'hidden',
+                      WebkitBackfaceVisibility: 'hidden',
+                    }}
+                  >
+                    <span className="drop-shadow-xs">{item.letter}</span>
 
-                  {/* Corner Accent Glow */}
-                  <span className="absolute top-1 right-1 w-1 h-1 rounded-full bg-[#38BDF8] opacity-60 group-hover:opacity-100" />
+                    {/* Corner Accent Glow */}
+                    <span className="absolute top-1 right-1 w-1 h-1 rounded-full bg-[#38BDF8] opacity-60 group-hover:opacity-100" />
+                  </div>
+
+                  {/* ---------------- BACK FACE: The Social Icon (Gmail, FB, Insta, LinkedIn, WhatsApp, Threads, GitHub) ---------------- */}
+                  <div
+                    className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl bg-white border border-[#BCD5E6] flex items-center justify-center transition-all"
+                    style={{
+                      transform: 'rotateY(180deg)',
+                      backfaceVisibility: 'hidden',
+                      WebkitBackfaceVisibility: 'hidden',
+                      backgroundColor: item.bgColor || '#FFFFFF',
+                    }}
+                  >
+                    <SocialPlatformIcon
+                      platform={item.platform}
+                      customIconUrl={item.customIconUrl}
+                      className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110"
+                    />
+                  </div>
                 </div>
 
-                {/* ---------------- BACK FACE: The Social Icon (Gmail, FB, Insta, LinkedIn, WhatsApp, Threads, GitHub) ---------------- */}
-                <div
-                  className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl bg-white border border-[#BCD5E6] flex items-center justify-center transition-all"
-                  style={{
-                    transform: 'rotateY(180deg)',
-                    backfaceVisibility: 'hidden',
-                    WebkitBackfaceVisibility: 'hidden',
-                    backgroundColor: item.bgColor || '#FFFFFF',
-                  }}
-                >
-                  <SocialPlatformIcon
-                    platform={item.platform}
-                    customIconUrl={item.customIconUrl}
-                    className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110"
-                  />
+                {/* Hover Floating Tooltip */}
+                <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-30 whitespace-nowrap px-2 py-0.5 rounded-lg bg-slate-900/90 backdrop-blur-xs text-white text-[10px] font-bold shadow-md">
+                  <span>{item.label}</span>
                 </div>
-              </div>
-
-              {/* Hover Floating Tooltip */}
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-30 whitespace-nowrap px-2 py-0.5 rounded-lg bg-slate-900/90 backdrop-blur-xs text-white text-[10px] font-bold shadow-md">
-                <span>{item.label}</span>
-              </div>
-            </a>
+              </a>
+            </div>
           );
         })}
       </div>

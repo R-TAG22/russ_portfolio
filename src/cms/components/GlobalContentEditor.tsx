@@ -473,7 +473,7 @@ export const GlobalContentEditor: React.FC<GlobalContentEditorProps> = ({
                     footer: { ...formData.footer, copyrightText: e.target.value },
                   })
                 }
-                placeholder="© 2026 Russell Taga-an • E-commerce Operations Manager & Catalog Systems Specialist"
+                placeholder="© 2026 Russell Taga-an"
                 className="w-full px-3 py-2 rounded-xl border border-[#BCD5E6] bg-white font-semibold text-xs"
               />
             </div>
@@ -609,8 +609,7 @@ export const GlobalContentEditor: React.FC<GlobalContentEditorProps> = ({
 
               {/* Preview Footer Copyright placeholder */}
               <div className="text-[10px] font-semibold text-slate-400 text-center select-none pt-1 border-t border-slate-200/60 w-full">
-                {formData.footer.copyrightText ||
-                  '© 2026 Russell Taga-an • E-commerce Operations Manager & Catalog Systems Specialist'}
+                {formData.footer.copyrightText || '© 2026 Russell Taga-an'} • Policy
               </div>
             </div>
 

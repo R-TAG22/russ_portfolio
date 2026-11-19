@@ -1,5 +1,17 @@
-import React from 'react';
-import defaultRussellPhoto from '../assets/images/regenerated_image_1788105616348.png';
+import React, { useState, useEffect } from 'react';
+import defaultRussellPhoto from '../assets/images/regenerated_image_1788104909192.png';
+
+export const HOMEPAGE_PORTRAIT_URL =
+  'https://raw.githubusercontent.com/R-TAG22/russ_portfolio/a541ec1c3199f7d3192df4e3f3a718948e02219c/src/assets/images/regenerated_image_1788104909192.png';
+
+const normalizeImageUrl = (url?: string): string => {
+  if (!url) return HOMEPAGE_PORTRAIT_URL;
+  const ghBlobMatch = url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
+  if (ghBlobMatch) {
+    return `https://raw.githubusercontent.com/${ghBlobMatch[1]}/${ghBlobMatch[2]}/${ghBlobMatch[3]}`;
+  }
+  return url;
+};
 
 interface RussellPortraitProps {
   className?: string;
@@ -14,7 +26,13 @@ export const RussellPortrait: React.FC<RussellPortraitProps> = ({
   enableRandomShapeInteraction = true,
   customPhotoUrl,
 }) => {
-  const activePhoto = customPhotoUrl || defaultRussellPhoto;
+  const [imgSrc, setImgSrc] = useState<string>(() => normalizeImageUrl(customPhotoUrl));
+
+  useEffect(() => {
+    setImgSrc(normalizeImageUrl(customPhotoUrl));
+  }, [customPhotoUrl]);
+
+  const activePhoto = imgSrc;
 
   return (
     <div
@@ -57,6 +75,12 @@ export const RussellPortrait: React.FC<RussellPortraitProps> = ({
           <img
             src={activePhoto}
             alt="Russell Taga-an"
+            referrerPolicy="no-referrer"
+            onError={() => {
+              if (imgSrc !== defaultRussellPhoto) {
+                setImgSrc(defaultRussellPhoto);
+              }
+            }}
             className="w-[500px] h-[500px] max-w-none object-cover object-top select-none transition-transform duration-700 ease-out scale-105 group-hover:scale-110 bg-[#ffffff] pointer-events-none"
             style={{ backgroundColor: '#ffffff' }}
           />

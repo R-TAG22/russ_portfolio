@@ -164,7 +164,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                 content: {
                   type: 'profileOrbit',
                   data: {
-                    imageUrl: 'https://avatars.githubusercontent.com/u/121448425?v=4',
+                    imageUrl: 'https://raw.githubusercontent.com/R-TAG22/russ_portfolio/a541ec1c3199f7d3192df4e3f3a718948e02219c/src/assets/images/regenerated_image_1788104909192.png',
                     altText: 'Russell Taga-an - E-Commerce Specialist',
                     badges: [
                       { name: 'Shopify Plus' },
@@ -848,7 +848,7 @@ const INITIAL_GLOBALS: GlobalConfigurations = {
     sticky: true,
   },
   footer: {
-    copyrightText: '© 2026 Russell Taga-an • E-commerce Operations Manager & Catalog Systems Specialist',
+    copyrightText: '© 2026 Russell Taga-an',
     subtext: 'Built with WPBakery Modular CMS',
     showSocials: true,
     socialLinks: [
@@ -1177,9 +1177,46 @@ export class LocalStorageContentService implements ContentRepository {
         this.inMemoryPages = [...INITIAL_DEMO_PAGES];
       } else {
         const parsed = JSON.parse(storedPages);
-        // Strictly filter out any removed pages (packages or faq)
+        // Strictly filter out any removed pages (packages or faq) and migrate legacy homepage avatar
+        const NEW_HOMEPAGE_PHOTO =
+          'https://raw.githubusercontent.com/R-TAG22/russ_portfolio/a541ec1c3199f7d3192df4e3f3a718948e02219c/src/assets/images/regenerated_image_1788104909192.png';
         const sanitized = Array.isArray(parsed)
-          ? parsed.filter((p: any) => p.slug !== 'packages' && p.slug !== 'faq')
+          ? parsed
+              .filter((p: any) => p.slug !== 'packages' && p.slug !== 'faq')
+              .map((p: any) => {
+                if (p.slug === 'homepage' && Array.isArray(p.sections)) {
+                  return {
+                    ...p,
+                    sections: p.sections.map((s: any) => ({
+                      ...s,
+                      columns: (s.columns || []).map((c: any) => ({
+                        ...c,
+                        elements: (c.elements || []).map((el: any) => {
+                          if (
+                            el.type === 'profileOrbit' &&
+                            el.content?.data &&
+                            (!el.content.data.imageUrl ||
+                              el.content.data.imageUrl === 'https://avatars.githubusercontent.com/u/121448425?v=4')
+                          ) {
+                            return {
+                              ...el,
+                              content: {
+                                ...el.content,
+                                data: {
+                                  ...el.content.data,
+                                  imageUrl: NEW_HOMEPAGE_PHOTO,
+                                },
+                              },
+                            };
+                          }
+                          return el;
+                        }),
+                      })),
+                    })),
+                  };
+                }
+                return p;
+              })
           : [...INITIAL_DEMO_PAGES];
         this.inMemoryPages = sanitized.length > 0 ? sanitized : [...INITIAL_DEMO_PAGES];
         localStorage.setItem(STORAGE_KEYS.PAGES, JSON.stringify(this.inMemoryPages));

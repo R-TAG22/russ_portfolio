@@ -4,8 +4,8 @@ import { RussellLogo } from './RussellLogo';
 import { contentService } from '../cms/services/ContentServiceFactory';
 
 interface HeaderProps {
-  activeTab: 'home' | 'about' | 'work' | 'blog' | 'cms';
-  onSelectTab: (tab: 'home' | 'about' | 'work' | 'blog' | 'cms') => void;
+  activeTab: 'home' | 'about' | 'work' | 'blog' | 'policies' | 'legal' | 'cms';
+  onSelectTab: (tab: 'home' | 'about' | 'work' | 'blog' | 'policies' | 'legal' | 'cms') => void;
   onOpenHire: () => void;
 }
 

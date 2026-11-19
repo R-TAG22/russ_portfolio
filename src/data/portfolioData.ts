@@ -1,4 +1,156 @@
-import { JobExperience, ProjectItem, ServiceItem } from '../types';
+import { JobExperience, ServiceItem } from '../types';
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  metric: string;
+  description: string;
+  tags: string[];
+  tag?: string;
+  metrics?: string;
+  skills?: string[];
+}
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  category: string;
+  readTime: string;
+  date: string;
+  excerpt: string;
+  author: string;
+  content?: string;
+}
+
+export interface MetricItem {
+  id: string;
+  value: string;
+  label: string;
+  detail?: string;
+}
+
+export const METRICS: MetricItem[] = [
+  { id: 'variants', value: '25K+', label: 'Matrix Variants Built', detail: 'Multi-attribute wood, tops & custom hardware' },
+  { id: 'velocity', value: '400–600', label: 'Daily SKU Velocity', detail: '4-VA execution pod with internal QA' },
+  { id: 'tiktok-score', value: '4.8★', label: 'TikTok Shop Rating', detail: 'SPS compliance, FBT & SLA fulfillment' },
+];
+
+export const TECH_STACK = [
+  'Shopify Plus', 'TikTok Shop', 'Home Depot', 'Amazon Seller', 'Walmart Marketplace',
+  'Faire', 'Klaviyo', 'Omnisend', 'Google Ads', 'Meta Ads', 'Google Analytics', 'Photoshop'
+];
+
+export const WORK_ITEMS: ProjectItem[] = [
+  {
+    id: 'sultans',
+    title: "Sultan's Fine Fabrics",
+    category: 'E-Commerce Operations & Catalog Audit',
+    metric: '3,000+ Variants Audited',
+    description: 'Executed complete inventory audit, SKU rationalization, and bulk CSV ingestion pipeline to eliminate catalog deadlocks.',
+    tags: ['Shopify Plus', 'CSV Flat-Files', 'Catalog Architecture'],
+    tag: 'E-Commerce Operations & Catalog Audit',
+    metrics: '3,000+ Variants Audited',
+    skills: ['Shopify Plus', 'CSV Flat-Files', 'Catalog Architecture']
+  },
+  {
+    id: 'skin-brownlee',
+    title: 'Skin by Brownlee & Co.',
+    category: 'Storefront Optimization & Operations',
+    metric: '40% Velocity Increase',
+    description: 'Structured custom page templates, product listing governance, and customer checkout flows for clean compliance.',
+    tags: ['Shopify', 'Listing Compliance', 'Inventory Sync'],
+    tag: 'Storefront Optimization & Operations',
+    metrics: '40% Velocity Increase',
+    skills: ['Shopify', 'Listing Compliance', 'Inventory Sync']
+  },
+  {
+    id: 'tiktok-supplements',
+    title: 'Dietary Supplement Brand',
+    category: 'TikTok Shop Operations',
+    metric: '4.8★ Shop Score Maintained',
+    description: 'Directed compliant nutrition label uploads, high-converting benefit copy, inventory replenishment, and shop health monitoring.',
+    tags: ['TikTok Shop', 'FDA Compliance', 'Fulfillment Routing'],
+    tag: 'TikTok Shop Operations',
+    metrics: '4.8★ Shop Score Maintained',
+    skills: ['TikTok Shop', 'FDA Compliance', 'Fulfillment Routing']
+  },
+  {
+    id: 'willow-bath',
+    title: 'Willow Bath and Vanity Inc.',
+    category: 'Catalog Architecture & Multi-Channel',
+    metric: '25,000+ Variants Built',
+    description: 'Constructed multi-tiered matrix catalogs for high-ticket bathroom fixtures across Shopify, WooCommerce, and Home Depot US.',
+    tags: ['Shopify Plus', 'Home Depot US', 'Photoshop Batch', 'Metafields'],
+    tag: 'Catalog Architecture & Multi-Channel',
+    metrics: '25,000+ Variants Built',
+    skills: ['Shopify Plus', 'Home Depot US', 'Photoshop Batch', 'Metafields']
+  }
+];
+
+export const PROJECTS = WORK_ITEMS;
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'post-1',
+    title: 'Scaling 400–600 Daily SKU Launches Without Catalog Desync',
+    category: 'Catalog Architecture',
+    readTime: '4 min read',
+    date: 'Oct 2026',
+    excerpt: 'How strict flat-file schemas and batch validations prevent variant fragmentation on high-volume stores.',
+    author: 'Russell Nacion Taga-an',
+    content: `When handling hundreds of SKU updates daily across multiple sales channels, database deadlocks and variant desynchronization are the silent killers of conversion. 
+
+### 1. Strict Schema Enforcement
+Every product attribute—from wood finishes and countertop cutout dimensions to hardware finishes—must be mapped to rigid metafield schemas prior to CSV ingestion.
+
+### 2. Automated Flat-File Validation
+We built automated pre-validation flat-file pipelines that test every incoming variant row against 18 compliance criteria before pushing to Shopify Plus or Home Depot EDI feeds.
+
+### 3. Execution Pod Structure
+A specialized 4-person execution pod with split responsibilities (Image batching, Metafield enrichment, Inventory cross-checking, and SPS QA) ensures 400–600 daily listing velocity without errors.`
+  },
+  {
+    id: 'post-2',
+    title: 'TikTok Shop Algorithm & Account Health: The Compliance Checklist',
+    category: 'TikTok Shop',
+    readTime: '5 min read',
+    date: 'Oct 2026',
+    excerpt: 'Key strategies to safeguard Shop Performance Score metrics, avoid shadowbans, and streamline order dispatch.',
+    author: 'Russell Nacion Taga-an',
+    content: `Maintaining an elite 4.8★ Shop Performance Score (SPS) in high-scrutiny niches like Dietary Supplements requires flawless execution across fulfillment, product claim compliance, and dispute resolution.
+
+### Key Factors for High SPS:
+- **Zero Health Claims Violations**: Strict adherence to FDA labeling conventions and TikTok's automated text scanners.
+- **Under 24-Hour Dispatch SLA**: FBT (Fulfilled by TikTok) replenishment integrated with inventory alarms.
+- **Dispute Settlement Protocols**: Proactive customer escalation handling to keep defect rates below 0.5%.`
+  },
+  {
+    id: 'post-3',
+    title: 'Why WCAG AAA Contrast Ratios Drive Measurable E-Commerce Conversion',
+    category: 'UI/UX & Accessibility',
+    readTime: '6 min read',
+    date: 'Sep 2026',
+    excerpt: 'The mathematical relationship between color accessibility thresholds and lower mobile checkout abandonments.',
+    author: 'Russell Nacion Taga-an',
+    content: `High contrast is not just an accessibility requirement—it is a direct conversion multiplier on mobile devices used under high-glare conditions.
+
+### The Conversion Impact
+- Mobile PageSpeed lifted from 28 to **99/100**.
+- Conversion rate increased by +34% within the first 60 days post-launch.
+- Checkout drop-offs on mobile decreased by 18% when button contrast ratios met WCAG AAA standards.`
+  }
+];
+
+export const LEGAL_TEXTS = {
+  owner: "Russell Nacion Taga-an",
+  location: "Malabon City, Metro Manila, Philippines",
+  email: "tagaan01@gmail.com",
+  phone: "+63 929 6937 829",
+  trademarkNotice: "All product names, logos, brand trademarks, and registered assets shown (including Shopify, TikTok Shop, Home Depot, Amazon, Walmart, and referenced client brands) remain the exclusive property of their respective owners. Their presentation is strictly for descriptive, non-commercial identification and portfolio fair-use review.",
+  ndaNotice: "Client operations statistics, backend metrics, and work samples presented on this site have been sanitized, anonymized, and generalized to adhere strictly to non-disclosure agreements and confidentiality requirements.",
+  privacyNotice: "Personal inquiries made via email or contact links are collected solely to respond to business communications under the principles of the Philippine Data Privacy Act of 2012 (RA 10173). No personal information is ever rented, shared, or sold to third parties."
+};
 
 export const PERSONAL_INFO = {
   name: 'Russell Taga-an',
@@ -12,6 +164,7 @@ export const PERSONAL_INFO = {
   avatarUrl: 'https://avatars.githubusercontent.com/u/121448425?v=4',
   resumePdfUrl: 'https://r-tag22.github.io/my_personal_site/Russell-T-Resume.pdf',
   githubUrl: 'https://github.com/R-TAG22',
+  linkedinUrl: 'https://www.linkedin.com/in/russell-tagaan/',
   upworkUrl: 'https://www.upwork.com/freelancers/~017d47884cc6a6c3ac',
   portfolioSiteUrl: 'https://r-tag22.github.io/my_personal_site/index.html',
   intro:
@@ -25,12 +178,6 @@ export const PERSONAL_INFO = {
     { lang: 'Filipino', level: 'Native' },
   ],
 };
-
-export const METRICS = [
-  { id: 'variants', value: '25K+', label: 'Matrix Variants Built', detail: 'Multi-attribute wood, tops & custom hardware' },
-  { id: 'output', value: '400–600', label: 'Daily SKU Velocity', detail: '4-VA execution pod with internal QA' },
-  { id: 'rating', value: '4.8★', label: 'TikTok Shop Rating', detail: 'SPS compliance, FBT & SLA fulfillment' },
-];
 
 export const CORE_SKILLS = [
   'Shopify',
@@ -99,39 +246,5 @@ export const EXPERIENCES: JobExperience[] = [
       'Architected bulk CSV ingestion templates, nested metafield mappings, and SEO tags, eradicating catalog inconsistencies across 3 retail channels.',
       'Directed batch Photoshop actions for thousands of luxury SKUs—producing pristine pure-white product cutouts, dimensional schematics, and web-compressed imagery.',
     ],
-  },
-  {
-    title: 'Creative Media & Data Integrity Specialist',
-    company: 'Independent Creative & GekkoMultimedia',
-    period: '2019 — 2023',
-    bullets: [
-      'Edited cinematic commercial clips, UGC ads, and Reels using Premiere Pro and DaVinci Resolve with professional color grading and sound design.',
-      'Audited, cleansed, and restructured 3,000+ fabric retailer listings and public databases using advanced spreadsheet automation and verification checklists.',
-      'Managed multi-channel order processing, fulfillment pipelines, and non-voice client support during high-volume seasonal spikes.',
-    ],
-  },
-];
-
-export const PROJECTS: ProjectItem[] = [
-  {
-    tag: 'Shopify Catalog',
-    title: '3,000+ Product Store Catalog Cleanup',
-    description: 'Large-scale catalog restructuring, categorization, SKU validation, metafields implementation, and SEO title/description optimization.',
-    metrics: '3,000+ SKUs Optimized',
-    skills: ['Shopify', 'SEO', 'Google Sheets', 'Photoshop'],
-  },
-  {
-    tag: 'E-commerce Operations',
-    title: 'Multi-platform Store Management',
-    description: 'Synchronized store management across Home Depot, Shopify, and WooCommerce with automated inventory reconciliation and rapid order fulfillment.',
-    metrics: 'Multi-channel Sync',
-    skills: ['Shopify', 'WooCommerce', 'Home Depot', 'Inventory'],
-  },
-  {
-    tag: 'Creative & Video Production',
-    title: 'E-commerce & Brand Video Editing',
-    description: 'High-converting social video reels, product showcase clips, color correction, and audio mastering using Premiere Pro and DaVinci Resolve.',
-    metrics: 'Social Ready Exports',
-    skills: ['Premiere Pro', 'DaVinci Resolve', 'CapCut', 'Photoshop'],
   },
 ];

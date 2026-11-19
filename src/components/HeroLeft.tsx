@@ -38,7 +38,7 @@ export const HeroLeft: React.FC<HeroLeftProps> = ({ onOpenHire }) => {
   return (
     <div
       id="hero-left-section"
-      className="flex-none lg:flex-[0_1_640px] w-full max-w-[660px] pt-2 sm:pt-4 lg:pt-6 flex flex-col items-start z-20 animate-fade-up font-inter"
+      className="flex-none md:flex-[1_1_52%] lg:flex-[0_1_640px] w-full md:min-w-0 max-w-[660px] pt-2 sm:pt-4 lg:pt-6 flex flex-col items-start z-20 animate-fade-up font-inter"
       style={{
         animationDuration: '0.8s',
         animationTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',

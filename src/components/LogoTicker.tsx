@@ -3,8 +3,13 @@ import { ALL_TOOL_LOGOS, DEFAULT_FOOTER_MARQUEE_ITEMS } from '../data/toolsData'
 import { ConnectSocialBar } from './ConnectSocialBar';
 import { contentService } from '../cms/services/ContentServiceFactory';
 import { FooterConfig, FooterLogoMarqueeItem } from '../cms/types/schema';
+import { PolicyTabId } from './LegalPoliciesPage';
 
-export const LogoTicker: React.FC = () => {
+interface LogoTickerProps {
+  onOpenLegalPolicies?: (policy?: PolicyTabId) => void;
+}
+
+export const LogoTicker: React.FC<LogoTickerProps> = ({ onOpenLegalPolicies }) => {
   const [footerConfig, setFooterConfig] = useState<FooterConfig | null>(null);
 
   useEffect(() => {
@@ -31,9 +36,10 @@ export const LogoTicker: React.FC = () => {
     };
   }, []);
 
-  const copyright =
-    footerConfig?.copyrightText ||
-    '© 2026 Russell Taga-an • E-commerce Operations Manager & Catalog Systems Specialist';
+  const rawCopyright = footerConfig?.copyrightText || '© 2026 Russell Taga-an';
+  const baseCopyright = rawCopyright
+    .replace(/\s*[•|·-]\s*E-commerce Operations Manager\s*&\s*Catalog Systems Specialist/i, '')
+    .trim();
 
   // Build active logos list based on footerConfig.logoMarquee
   const isMarqueeEnabled = footerConfig?.logoMarquee?.enabled !== false;
@@ -54,7 +60,7 @@ export const LogoTicker: React.FC = () => {
   return (
     <footer
       id="app-footer"
-      className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 pt-2 pb-3 mt-auto z-20 animate-fade-up font-inter"
+      className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 pt-1.5 pb-2.5 mt-auto z-20 animate-fade-up font-inter"
       style={{
         animationDelay: '0.4s',
         animationDuration: '0.8s',
@@ -66,7 +72,7 @@ export const LogoTicker: React.FC = () => {
       {isMarqueeEnabled && displayItems.length > 0 && (
         <div
           id="ticker-wrapper"
-          className="w-full bg-white/95 border-2 border-[#BCD5E6] rounded-2xl shadow-xs overflow-hidden ticker-mask select-none py-2 px-3 backdrop-blur-xs mb-2"
+          className="w-full bg-white/95 border-2 border-[#BCD5E6] rounded-2xl shadow-xs overflow-hidden ticker-mask select-none py-2 px-3 backdrop-blur-xs mb-1.5"
         >
           <div
             id="ticker-track"
@@ -135,16 +141,28 @@ export const LogoTicker: React.FC = () => {
       )}
 
       {/* CONNECT Socials 1-Second Flipping Bar (Square rounded corners, above copyright) */}
-      <div className="mt-2">
+      <div className="mt-1.5">
         <ConnectSocialBar config={footerConfig?.connectSocials} />
       </div>
 
-      {/* Copyright text directly below footer */}
+      {/* Copyright text + Policy Link directly below footer */}
       <div
         id="footer-copyright"
-        className="mt-1 text-center text-[11px] font-semibold text-[#1E3A5F]/70 tracking-wide select-none"
+        className="mt-1 flex items-center justify-center gap-1.5 text-center text-[11px] font-semibold text-[#1E3A5F]/75 tracking-wide select-none flex-wrap"
       >
-        {copyright}
+        <span>{baseCopyright}</span>
+        <span>•</span>
+        <a
+          id="footer-policy-link"
+          href="#policies"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenLegalPolicies?.('fairuse');
+          }}
+          className="font-bold text-[#2D5D86] hover:text-[#0EA5E9] underline underline-offset-2 decoration-[#BCD5E6] hover:decoration-[#0EA5E9] transition-colors cursor-pointer"
+        >
+          Policy
+        </a>
       </div>
     </footer>
   );

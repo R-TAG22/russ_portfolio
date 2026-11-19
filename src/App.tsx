@@ -1,31 +1,89 @@
-import React, { useState, useEffect } from 'react';
-import { EyeOff, ArrowLeft, Lock } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Header } from './components/Header';
 import { HeroLeft } from './components/HeroLeft';
 import { CirclesVisualization } from './components/CirclesVisualization';
+import { LogoTicker } from './components/LogoTicker';
+import { ContactModal } from './components/ContactModal';
+import { ResumeModal } from './components/ResumeModal';
+import { WorkModal } from './components/WorkModal';
 import { AboutPage } from './components/AboutPage';
 import { WorkPage } from './components/WorkPage';
 import { BlogPage } from './components/BlogPage';
-import { LogoTicker } from './components/LogoTicker';
-import { ContactModal } from './components/ContactModal';
+import { LegalPoliciesPage, PolicyTabId } from './components/LegalPoliciesPage';
 import { AuthProvider } from './cms/auth/AuthContext';
 import { ProtectedAdminRoute } from './cms/auth/ProtectedAdminRoute';
 import { contentService } from './cms/services/ContentServiceFactory';
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'about' | 'work' | 'blog' | 'cms'>('home');
+type ActiveTab = 'home' | 'about' | 'work' | 'blog' | 'policies' | 'cms';
+
+export const App: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
+  const [activePolicyTab, setActivePolicyTab] = useState<PolicyTabId>('fairuse');
   const [isHireOpen, setIsHireOpen] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isWorkOpen, setIsWorkOpen] = useState(false);
+  const [isAdminMode, setIsAdminMode] = useState(false);
   const [hiddenPages, setHiddenPages] = useState<Record<string, boolean>>({});
   const [isBlogHidden, setIsBlogHidden] = useState(false);
 
-  // Sync tab with URL hash / search params (#admin, #about, #work, #blog) and secret keyboard shortcut
+  const loadVisibility = useCallback(async () => {
+    try {
+      const [globals, pages] = await Promise.all([
+        contentService.getGlobals(),
+        contentService.listPages(),
+      ]);
+      const blogHidden = !!globals?.isBlogHidden;
+      setIsBlogHidden(blogHidden);
+
+      const map: Record<string, boolean> = {};
+      if (pages && Array.isArray(pages)) {
+        pages.forEach((p) => {
+          map[p.slug] = !!p.isHidden;
+        });
+      }
+      setHiddenPages(map);
+
+      // Ensure activeTab is not a hidden tab
+      setActiveTab((current) => {
+        if (current === 'policies' || current === 'cms') return current;
+
+        const isCurrentHidden =
+          (current === 'home' && map['homepage']) ||
+          (current === 'about' && map['about']) ||
+          (current === 'work' && map['work']) ||
+          (current === 'blog' && blogHidden);
+
+        if (!isCurrentHidden) return current;
+
+        if (!map['homepage']) return 'home';
+        if (!map['about']) return 'about';
+        if (!map['work']) return 'work';
+        if (!blogHidden) return 'blog';
+        return 'home';
+      });
+    } catch {
+      // Fallback
+    }
+  }, []);
+
   useEffect(() => {
-    const checkHashAndRoute = () => {
+    loadVisibility();
+    window.addEventListener('content_service_globals_updated', loadVisibility);
+    window.addEventListener('content_service_pages_updated', loadVisibility);
+    return () => {
+      window.removeEventListener('content_service_globals_updated', loadVisibility);
+      window.removeEventListener('content_service_pages_updated', loadVisibility);
+    };
+  }, [loadVisibility]);
+
+  // Check URL hash for admin mode (#admin or #cms), policies, or blog post deep links
+  useEffect(() => {
+    const checkHash = () => {
       const hash = window.location.hash.toLowerCase();
       const path = window.location.pathname.toLowerCase();
       const search = window.location.search.toLowerCase();
 
-      const isAdminTarget =
+      const isAdmin =
         hash === '#admin' ||
         hash === '#/admin' ||
         hash === '#cms' ||
@@ -35,213 +93,175 @@ export default function App() {
         search.includes('admin') ||
         search.includes('cms');
 
-      if (isAdminTarget) {
-        setActiveTab('cms');
-      } else if (hash === '#about') {
-        setActiveTab('about');
-      } else if (hash === '#work') {
-        setActiveTab('work');
-      } else if (
-        hash === '#blog' ||
-        hash === '#/blog' ||
-        hash.startsWith('#blog-') ||
-        path.includes('/blog') ||
-        search.includes('blog')
-      ) {
-        setActiveTab('blog');
-      } else if (hash === '#home' || hash === '') {
-        setActiveTab('home');
+      setIsAdminMode(isAdmin);
+
+      if (!isAdmin) {
+        if (hash === '#policies' || hash === '#policy' || hash === '#legal') {
+          setActiveTab('policies');
+        } else if (hash.startsWith('#blog') && !isBlogHidden) {
+          setActiveTab('blog');
+        } else if (hash === '#about' && !hiddenPages['about']) {
+          setActiveTab('about');
+        } else if (hash === '#work' && !hiddenPages['work']) {
+          setActiveTab('work');
+        } else if (hash === '#home' && !hiddenPages['homepage']) {
+          setActiveTab('home');
+        }
       }
     };
 
-    checkHashAndRoute();
-    window.addEventListener('hashchange', checkHashAndRoute);
-    window.addEventListener('popstate', checkHashAndRoute);
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+    window.addEventListener('popstate', checkHash);
 
     // Secret Administrative Keyboard Shortcut: Ctrl + Shift + A (or Cmd + Shift + A)
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
         e.preventDefault();
-        setActiveTab('cms');
+        setIsAdminMode(true);
         window.location.hash = 'admin';
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
 
-    const loadPagesVisibility = async () => {
-      try {
-        const [pages, globals] = await Promise.all([
-          contentService.listPages(),
-          contentService.getGlobals(),
-        ]);
-        setIsBlogHidden(!!globals?.isBlogHidden);
-        if (pages && Array.isArray(pages)) {
-          const map: Record<string, boolean> = {};
-          pages.forEach((p) => {
-            map[p.slug] = !!p.isHidden;
-          });
-          setHiddenPages(map);
-        }
-      } catch {
-        // Fallback
-      }
-    };
-    loadPagesVisibility();
-
-    const handlePagesUpdated = () => loadPagesVisibility();
-    const handleGlobalsUpdated = () => loadPagesVisibility();
-    window.addEventListener('content_service_pages_updated', handlePagesUpdated);
-    window.addEventListener('content_service_globals_updated', handleGlobalsUpdated);
-
     return () => {
-      window.removeEventListener('hashchange', checkHashAndRoute);
-      window.removeEventListener('popstate', checkHashAndRoute);
+      window.removeEventListener('hashchange', checkHash);
+      window.removeEventListener('popstate', checkHash);
       window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('content_service_pages_updated', handlePagesUpdated);
-      window.removeEventListener('content_service_globals_updated', handleGlobalsUpdated);
     };
-  }, []);
+  }, [hiddenPages, isBlogHidden]);
 
-  const handleSelectTab = (tab: 'home' | 'about' | 'work' | 'blog' | 'cms') => {
-    setActiveTab(tab);
-    if (tab === 'home') {
-      window.history.pushState(null, '', window.location.pathname);
-    } else if (tab === 'cms') {
+  const handleSelectTab = (tab: 'home' | 'about' | 'work' | 'blog' | 'policies' | 'legal' | 'cms') => {
+    if (tab === 'cms') {
+      setIsAdminMode(true);
       window.location.hash = 'admin';
-    } else {
-      window.location.hash = tab;
+      return;
+    }
+    if (tab === 'legal' || tab === 'policies') {
+      setActiveTab('policies');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setActiveTab(tab);
+    if (window.location.hash === '#policies' || window.location.hash === '#policy' || window.location.hash === '#legal') {
+      history.replaceState(null, '', window.location.pathname);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const activePageSlug = activeTab === 'home' ? 'homepage' : activeTab;
-  const isCurrentPageHidden =
-    activeTab !== 'cms' &&
-    ((activeTab === 'blog' && isBlogHidden) ||
-      (activeTab !== 'blog' && !!hiddenPages[activePageSlug]));
+  const handleOpenPolicies = (policy: PolicyTabId = 'fairuse') => {
+    setActivePolicyTab(policy);
+    setActiveTab('policies');
+    window.location.hash = 'policies';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // If in admin mode, display the Protected CMS Studio
+  if (isAdminMode) {
+    return (
+      <AuthProvider>
+        <ProtectedAdminRoute
+          onNavigateHome={() => {
+            window.location.hash = '';
+            setIsAdminMode(false);
+          }}
+        />
+      </AuthProvider>
+    );
+  }
+
+  const isNoScrollTab = activeTab === 'home' || activeTab === 'about' || activeTab === 'policies';
 
   return (
     <AuthProvider>
       <div
-        id="app-root"
-        className={`app relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden text-[#1E3A5F] font-inter selection:bg-[#38BDF8]/30 selection:text-[#1E3A5F] ${
-          activeTab === 'home'
-            ? 'lg:h-screen lg:max-h-screen lg:overflow-hidden'
-            : activeTab === 'cms'
-            ? 'h-screen max-h-screen overflow-hidden'
-            : 'lg:min-h-screen'
+        id="app-root-wrapper"
+        className={`w-full bg-radial from-[#F4F8FB] via-[#EAF2F9] to-[#E2EDF7] text-[#1E3A5F] flex flex-col justify-between relative selection:bg-[#38BDF8]/30 selection:text-[#1E3A5F] ${
+          isNoScrollTab
+            ? 'min-h-screen md:h-screen md:max-h-screen md:overflow-hidden overflow-x-hidden'
+            : 'min-h-screen overflow-x-hidden'
         }`}
-        style={{
-          background: `
-            radial-gradient(ellipse at 85% 42%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 165, 233, 0.08) 35%, transparent 70%),
-            radial-gradient(circle at 12% 18%, rgba(30, 58, 95, 0.07) 0%, transparent 50%),
-            radial-gradient(circle at 50% 92%, rgba(70, 130, 180, 0.12) 0%, transparent 60%),
-            #F4F8FB
-          `,
-          backgroundColor: '#F4F8FB',
-        }}
       >
-        {/* Top Header with R Monogram Logo (Only Home, About, Work, Blog visible to public) */}
-        {activeTab !== 'cms' && (
-          <Header
-            activeTab={activeTab}
-            onSelectTab={handleSelectTab}
+        {/* Top Header Navigation (Policies intentionally excluded from header nav) */}
+        <Header
+          activeTab={activeTab}
+          onSelectTab={handleSelectTab}
+          onOpenHire={() => setIsHireOpen(true)}
+        />
+
+        {/* Tab View Content */}
+        {activeTab === 'home' && !hiddenPages['homepage'] && (
+          <main
+            id="hero-main"
+            className="w-full max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 flex-1 min-h-0 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-6 lg:gap-8 relative z-10 overflow-visible"
+          >
+            {/* Left Side: Status Badge, Typewriter Heading, Bio, CTA, & Live Metrics */}
+            <HeroLeft onOpenHire={() => setIsHireOpen(true)} />
+
+            {/* Right Side: Concentric Orbiting Partner Store Badges + Center Portrait */}
+            <div
+              id="hero-right-stage"
+              className="flex-1 flex items-center justify-center w-full h-[320px] sm:h-[360px] md:h-full min-h-0 relative overflow-visible"
+            >
+              <CirclesVisualization />
+            </div>
+          </main>
+        )}
+
+        {activeTab === 'about' && !hiddenPages['about'] && (
+          <div className="flex-1 min-h-0 overflow-y-auto flex flex-col">
+            <AboutPage
+              onOpenHire={() => setIsHireOpen(true)}
+              onGoToWork={() => handleSelectTab('work')}
+            />
+          </div>
+        )}
+
+        {activeTab === 'work' && !hiddenPages['work'] && (
+          <WorkPage onOpenHire={() => setIsHireOpen(true)} />
+        )}
+
+        {activeTab === 'blog' && !isBlogHidden && (
+          <BlogPage
             onOpenHire={() => setIsHireOpen(true)}
+            onNavigateToWork={() => handleSelectTab('work')}
           />
         )}
 
-        {/* Main Page View Switching */}
-        <main id="main-content-view" className="flex-1 w-full flex flex-col justify-center min-h-0">
-          {/* Hidden Page Guard for Public Visitors */}
-          {isCurrentPageHidden ? (
-            <div className="w-full max-w-xl mx-auto my-16 p-8 bg-white rounded-3xl border-2 border-amber-200 shadow-xl text-center animate-fade-in">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-4">
-                <EyeOff className="w-7 h-7" />
-              </div>
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
-                Page Currently Hidden
-              </span>
-              <h2 className="font-urbanist font-extrabold text-2xl text-[#1E3A5F] mt-3">
-                This Page is Private
-              </h2>
-              <p className="text-xs text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
-                The administrator has set the <strong className="text-[#1E3A5F]">/{activeTab === 'blog' ? 'blog' : activePageSlug}</strong> page to draft mode while updating its contents.
-              </p>
-              <div className="mt-6 flex items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleSelectTab('home')}
-                  className="px-5 py-2.5 rounded-full bg-[#1E3A5F] hover:bg-[#2D5D86] text-white text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-2"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Return to Homepage</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSelectTab('cms')}
-                  className="px-4 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
-                >
-                  <Lock className="w-3.5 h-3.5 text-slate-500" />
-                  <span>Admin Studio</span>
-                </button>
-              </div>
-            </div>
-          ) : (
-            <>
-              {activeTab === 'home' && (
-                <section
-                  id="main-hero"
-                  className="w-full max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 flex-1 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10 py-1 sm:py-2 relative z-10 animate-fade-in"
-                >
-                  <HeroLeft onOpenHire={() => setIsHireOpen(true)} />
+        {activeTab === 'policies' && (
+          <div className="flex-1 min-h-0 overflow-y-auto flex flex-col">
+            <LegalPoliciesPage
+              initialPolicy={activePolicyTab}
+              onBackHome={() => handleSelectTab('home')}
+            />
+          </div>
+        )}
 
-                  <div
-                    id="hero-right-wrapper"
-                    className="flex-1 flex items-center justify-center w-full min-h-[360px] sm:min-h-[440px] lg:min-h-[500px] xl:min-h-[560px] overflow-visible"
-                  >
-                    <CirclesVisualization />
-                  </div>
-                </section>
-              )}
+        {/* Bottom Logo Marquee + 1-Second Flipping CONNECT Socials + Copyright & Policy Link */}
+        <LogoTicker onOpenLegalPolicies={handleOpenPolicies} />
 
-              {activeTab === 'about' && (
-                <AboutPage
-                  onOpenHire={() => setIsHireOpen(true)}
-                  onGoToWork={() => {
-                    handleSelectTab('work');
-                  }}
-                />
-              )}
-
-              {activeTab === 'work' && (
-                <WorkPage onOpenHire={() => setIsHireOpen(true)} />
-              )}
-
-              {activeTab === 'blog' && (
-                <BlogPage
-                  onOpenHire={() => setIsHireOpen(true)}
-                  onNavigateToWork={() => handleSelectTab('work')}
-                />
-              )}
-            </>
-          )}
-
-          {/* Gated Protected Admin CMS Route */}
-          {activeTab === 'cms' && (
-            <ProtectedAdminRoute onNavigateHome={() => handleSelectTab('home')} />
-          )}
-        </main>
-
-        {/* Public Footer with Tool Icons and Copyright (Hidden in CMS builder mode) */}
-        {activeTab !== 'cms' && <LogoTicker />}
-
-        {/* Hire Me / Contact Modal */}
-        <ContactModal
-          isOpen={isHireOpen}
-          onClose={() => setIsHireOpen(false)}
+        {/* Interactive Modals */}
+        <ContactModal isOpen={isHireOpen} onClose={() => setIsHireOpen(false)} />
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+          onOpenHire={() => {
+            setIsResumeOpen(false);
+            setIsHireOpen(true);
+          }}
+        />
+        <WorkModal
+          isOpen={isWorkOpen}
+          onClose={() => setIsWorkOpen(false)}
+          onOpenHire={() => {
+            setIsWorkOpen(false);
+            setIsHireOpen(true);
+          }}
         />
       </div>
     </AuthProvider>
   );
-}
+};
+
+export default App;

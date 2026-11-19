@@ -50,7 +50,7 @@ import {
   WorkShowcaseContent,
   WorkShowcaseProject,
 } from '../types/schema';
-import defaultRussellPhoto from '../../assets/images/regenerated_image_1788105616348.png';
+import defaultRussellPhoto from '../../assets/images/regenerated_image_1788104909192.png';
 import defaultAboutPhoto from '../../assets/images/regenerated_image_1788105382320.jpg';
 import { WorkShowcaseInspector } from '../components/WorkShowcaseInspector';
 import { WorkProjectEditModal } from '../components/WorkProjectEditModal';
