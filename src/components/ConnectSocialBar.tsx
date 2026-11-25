@@ -338,7 +338,7 @@ export const ConnectSocialBar: React.FC<ConnectSocialBarProps> = ({ config }) =>
                 title={`${item.label} (${item.url})`}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
-                className="group relative block w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 focus:outline-hidden focus:ring-2 focus:ring-[#0EA5E9] rounded-xl sm:rounded-2xl transition-all duration-200 hover:-translate-y-1.5 hover:scale-108 active:scale-95"
+                className="group relative block w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 focus:outline-hidden focus:ring-2 focus:ring-[#0EA5E9] rounded-xl sm:rounded-2xl transition-all duration-200 hover:-translate-y-1.5 hover:scale-108 active:scale-95"
                 style={{
                   perspective: '1000px',
                 }}
@@ -354,7 +354,7 @@ export const ConnectSocialBar: React.FC<ConnectSocialBarProps> = ({ config }) =>
                 >
                   {/* ---------------- FRONT FACE: The Letter (C, O, N, N, E, C, T) ---------------- */}
                   <div
-                    className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl bg-gradient-to-br from-white via-[#F4F8FB] to-[#E0F2FE] border border-[#BCD5E6] flex items-center justify-center font-urbanist font-black text-lg sm:text-xl text-[#1E3A5F] group-hover:text-[#0EA5E9] group-hover:border-[#0EA5E9]/50 transition-colors"
+                    className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl bg-gradient-to-br from-white via-[#F4F8FB] to-[#E0F2FE] border border-[#BCD5E6] flex items-center justify-center font-urbanist font-black text-base sm:text-xl text-[#1E3A5F] group-hover:text-[#0EA5E9] group-hover:border-[#0EA5E9]/50 transition-colors"
                     style={{
                       backfaceVisibility: 'hidden',
                       WebkitBackfaceVisibility: 'hidden',

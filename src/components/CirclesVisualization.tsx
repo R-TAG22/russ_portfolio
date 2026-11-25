@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { RussellPortrait } from './RussellPortrait';
 import { StoreOrbitItem } from '../cms/types/schema';
@@ -90,6 +90,32 @@ export const CirclesVisualization: React.FC<CirclesVisualizationProps> = ({
 }) => {
   const [loadedSites, setLoadedSites] = useState<StoreOrbitItem[]>(DEFAULT_ORBIT_ITEMS);
   const [loadedCenterPhoto, setLoadedCenterPhoto] = useState<string>('');
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [stageScale, setStageScale] = useState<number>(0.72);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+
+    const updateScale = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const limitingDim = Math.min(rect.width, rect.height);
+      // 840px virtual footprint ensures outer orbiting badges + hover room never clip
+      const computed = Math.min(0.94, Math.max(0.34, limitingDim / 840));
+      setStageScale(Number(computed.toFixed(3)));
+    };
+
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(el);
+    window.addEventListener('resize', updateScale);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateScale);
+    };
+  }, []);
 
   useEffect(() => {
     // If custom items are directly passed as props, prioritize them
@@ -261,14 +287,16 @@ export const CirclesVisualization: React.FC<CirclesVisualizationProps> = ({
 
   return (
     <div
-      id="circles-visualization-container"
-      className="relative flex-none w-[800px] h-[800px] max-w-full flex items-center justify-center animate-scale-in select-none origin-center transform scale-[0.44] sm:scale-[0.56] md:scale-[0.66] lg:scale-[0.72] xl:scale-[0.80] 2xl:scale-[0.88] transition-transform duration-300 pointer-events-auto"
-      style={{
-        animationDuration: '1.0s',
-        animationDelay: '0.2s',
-        animationTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      }}
+      ref={wrapperRef}
+      className="relative w-full h-full flex items-center justify-center overflow-visible"
     >
+      <div
+        id="circles-visualization-container"
+        className="relative flex-none w-[800px] h-[800px] flex items-center justify-center select-none origin-center transition-transform duration-200 pointer-events-auto"
+        style={{
+          transform: `scale(${stageScale})`,
+        }}
+      >
       {/* Orbit 2 (Outer Layer) - 780px, spins CW 48s */}
       <div
         id="orbit-2"
@@ -300,6 +328,7 @@ export const CirclesVisualization: React.FC<CirclesVisualizationProps> = ({
           enableRandomShapeInteraction={true}
           customPhotoUrl={activeCenterPhoto}
         />
+      </div>
       </div>
     </div>
   );

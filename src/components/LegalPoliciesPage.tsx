@@ -209,7 +209,7 @@ export const LegalPoliciesPage: React.FC<LegalPoliciesPageProps> = ({
                 <div className="p-3.5 rounded-xl bg-[#F4F8FB] border border-[#BCD5E6] space-y-1">
                   <div className="font-bold text-xs text-[#1E3A5F]">Minimal Data Collection</div>
                   <p className="text-[11px] text-[#2D5D86] leading-relaxed">
-                    When you submit an inquiry via the "Hire me" modal or email, only your name, email address, and project message are used to reply to your request.
+                    When you submit an inquiry via the "Hire me" page or email, only your name, email address, and project message are used to reply to your request.
                   </p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-[#F4F8FB] border border-[#BCD5E6] space-y-1">

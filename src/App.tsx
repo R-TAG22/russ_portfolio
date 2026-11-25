@@ -3,34 +3,38 @@ import { Header } from './components/Header';
 import { HeroLeft } from './components/HeroLeft';
 import { CirclesVisualization } from './components/CirclesVisualization';
 import { LogoTicker } from './components/LogoTicker';
-import { ContactModal } from './components/ContactModal';
 import { ResumeModal } from './components/ResumeModal';
 import { WorkModal } from './components/WorkModal';
 import { AboutPage } from './components/AboutPage';
-import { WorkPage } from './components/WorkPage';
+import { WorkPage, WORK_PROJECTS, WorkProject, WorkImageItem } from './components/WorkPage';
+import { WorkProjectDetailPage, HirePrefillContext } from './components/WorkProjectDetailPage';
+import { HireMePage } from './components/HireMePage';
 import { BlogPage } from './components/BlogPage';
 import { LegalPoliciesPage, PolicyTabId } from './components/LegalPoliciesPage';
 import { AuthProvider } from './cms/auth/AuthContext';
 import { ProtectedAdminRoute } from './cms/auth/ProtectedAdminRoute';
 import { contentService } from './cms/services/ContentServiceFactory';
 
-type ActiveTab = 'home' | 'about' | 'work' | 'blog' | 'policies' | 'cms';
+type ActiveTab = 'home' | 'about' | 'work' | 'work-detail' | 'blog' | 'hire' | 'policies' | 'cms';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [activePolicyTab, setActivePolicyTab] = useState<PolicyTabId>('fairuse');
-  const [isHireOpen, setIsHireOpen] = useState(false);
+  const [workProjectsCatalog, setWorkProjectsCatalog] = useState<WorkProject[]>(WORK_PROJECTS);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [hireContext, setHireContext] = useState<HirePrefillContext | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isWorkOpen, setIsWorkOpen] = useState(false);
   const [isAdminMode, setIsAdminMode] = useState(false);
   const [hiddenPages, setHiddenPages] = useState<Record<string, boolean>>({});
   const [isBlogHidden, setIsBlogHidden] = useState(false);
 
-  const loadVisibility = useCallback(async () => {
+  const loadVisibilityAndWork = useCallback(async () => {
     try {
-      const [globals, pages] = await Promise.all([
+      const [globals, pages, workPage] = await Promise.all([
         contentService.getGlobals(),
         contentService.listPages(),
+        contentService.getPageBySlug('work'),
       ]);
       const blogHidden = !!globals?.isBlogHidden;
       setIsBlogHidden(blogHidden);
@@ -43,14 +47,66 @@ export const App: React.FC = () => {
       }
       setHiddenPages(map);
 
+      // Sync CMS published work projects if present so #work/<id> deep links always resolve
+      if (workPage && workPage.sections) {
+        for (const row of workPage.sections) {
+          for (const col of row.columns) {
+            for (const el of col.elements) {
+              if (el.type === 'workShowcase' && (el.content?.data as any)?.projects?.length > 0) {
+                const mapped: WorkProject[] = (el.content.data as any).projects.map((p: any) => {
+                  const rawGallery = p.galleryImages || p.gallery || [];
+                  const formattedGallery: WorkImageItem[] =
+                    rawGallery.length > 0
+                      ? rawGallery.map((g: any) => ({
+                          url: g.url,
+                          caption: g.caption || `${p.title} Proof of Work`,
+                          tag: g.altText || g.tag || 'Proof Verification',
+                        }))
+                      : [
+                          {
+                            url: p.imageUrl,
+                            caption: `${p.title} Primary Architecture Overview`,
+                            tag: 'Storefront Overview',
+                          },
+                        ];
+
+                  return {
+                    id: p.id || `proj_${Math.random()}`,
+                    title: p.title || 'Untitled Project',
+                    subtitle: p.subtitle || p.client || '',
+                    domainUrl:
+                      p.domainUrl ||
+                      (p.url ? p.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'mystore.com'),
+                    url: p.url || '',
+                    category: (p.category?.toLowerCase() || 'all') as WorkProject['category'],
+                    previewBadge: p.previewBadge || p.category || 'CASE STUDY',
+                    metrics: p.metrics || '+150% Velocity',
+                    vitalsScore: p.vitalsScore || '99/100 Core Vitals',
+                    description: p.description || '',
+                    highlights: p.highlights || [],
+                    tags: p.tags || ['Shopify Plus'],
+                    imageUrl:
+                      p.imageUrl ||
+                      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=85',
+                    gallery: formattedGallery,
+                  };
+                });
+                setWorkProjectsCatalog(mapped);
+                break;
+              }
+            }
+          }
+        }
+      }
+
       // Ensure activeTab is not a hidden tab
       setActiveTab((current) => {
-        if (current === 'policies' || current === 'cms') return current;
+        if (current === 'policies' || current === 'cms' || current === 'hire') return current;
 
         const isCurrentHidden =
           (current === 'home' && map['homepage']) ||
           (current === 'about' && map['about']) ||
-          (current === 'work' && map['work']) ||
+          ((current === 'work' || current === 'work-detail') && map['work']) ||
           (current === 'blog' && blogHidden);
 
         if (!isCurrentHidden) return current;
@@ -67,19 +123,20 @@ export const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    loadVisibility();
-    window.addEventListener('content_service_globals_updated', loadVisibility);
-    window.addEventListener('content_service_pages_updated', loadVisibility);
+    loadVisibilityAndWork();
+    window.addEventListener('content_service_globals_updated', loadVisibilityAndWork);
+    window.addEventListener('content_service_pages_updated', loadVisibilityAndWork);
     return () => {
-      window.removeEventListener('content_service_globals_updated', loadVisibility);
-      window.removeEventListener('content_service_pages_updated', loadVisibility);
+      window.removeEventListener('content_service_globals_updated', loadVisibilityAndWork);
+      window.removeEventListener('content_service_pages_updated', loadVisibilityAndWork);
     };
-  }, [loadVisibility]);
+  }, [loadVisibilityAndWork]);
 
-  // Check URL hash for admin mode (#admin or #cms), policies, or blog post deep links
+  // Check URL hash for admin mode (#admin or #cms), policies, hire, work detail, or section deep links
   useEffect(() => {
     const checkHash = () => {
-      const hash = window.location.hash.toLowerCase();
+      const rawHash = window.location.hash;
+      const hash = rawHash.toLowerCase();
       const path = window.location.pathname.toLowerCase();
       const search = window.location.search.toLowerCase();
 
@@ -98,14 +155,26 @@ export const App: React.FC = () => {
       if (!isAdmin) {
         if (hash === '#policies' || hash === '#policy' || hash === '#legal') {
           setActiveTab('policies');
+        } else if (hash === '#hire' || hash === '#contact') {
+          setActiveTab('hire');
+        } else if (hash.startsWith('#work/') && !hiddenPages['work']) {
+          const slugId = decodeURIComponent(rawHash.slice(6)).trim();
+          if (slugId) {
+            setSelectedProjectId(slugId);
+            setActiveTab('work-detail');
+          } else {
+            setActiveTab('work');
+          }
         } else if (hash.startsWith('#blog') && !isBlogHidden) {
           setActiveTab('blog');
         } else if (hash === '#about' && !hiddenPages['about']) {
           setActiveTab('about');
         } else if (hash === '#work' && !hiddenPages['work']) {
           setActiveTab('work');
-        } else if (hash === '#home' && !hiddenPages['homepage']) {
-          setActiveTab('home');
+        } else if ((hash === '#home' || hash === '') && !hiddenPages['homepage']) {
+          if (hash === '#home') {
+            setActiveTab('home');
+          }
         }
       }
     };
@@ -132,7 +201,9 @@ export const App: React.FC = () => {
     };
   }, [hiddenPages, isBlogHidden]);
 
-  const handleSelectTab = (tab: 'home' | 'about' | 'work' | 'blog' | 'policies' | 'legal' | 'cms') => {
+  const handleSelectTab = (
+    tab: 'home' | 'about' | 'work' | 'blog' | 'hire' | 'policies' | 'legal' | 'cms'
+  ) => {
     if (tab === 'cms') {
       setIsAdminMode(true);
       window.location.hash = 'admin';
@@ -140,13 +211,45 @@ export const App: React.FC = () => {
     }
     if (tab === 'legal' || tab === 'policies') {
       setActiveTab('policies');
+      window.location.hash = 'policies';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (tab === 'hire') {
+      setActiveTab('hire');
+      window.location.hash = 'hire';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     setActiveTab(tab);
-    if (window.location.hash === '#policies' || window.location.hash === '#policy' || window.location.hash === '#legal') {
-      history.replaceState(null, '', window.location.pathname);
+    if (tab === 'home') {
+      if (window.location.hash) {
+        history.pushState(null, '', window.location.pathname);
+      }
+    } else {
+      window.location.hash = tab;
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenHire = (context?: HirePrefillContext) => {
+    if (context && (context.projectTitle || context.service || context.note)) {
+      setHireContext(context);
+    } else {
+      setHireContext(null);
+    }
+    setActiveTab('hire');
+    window.location.hash = 'hire';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectProject = (project: WorkProject, allProjects?: WorkProject[]) => {
+    if (allProjects && allProjects.length > 0) {
+      setWorkProjectsCatalog(allProjects);
+    }
+    setSelectedProjectId(project.id);
+    setActiveTab('work-detail');
+    window.location.hash = `work/${encodeURIComponent(project.id)}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -171,38 +274,45 @@ export const App: React.FC = () => {
     );
   }
 
-  const isNoScrollTab = activeTab === 'home' || activeTab === 'about' || activeTab === 'policies';
+  const activeProject =
+    workProjectsCatalog.find((p) => p.id === selectedProjectId) ||
+    WORK_PROJECTS.find((p) => p.id === selectedProjectId) ||
+    workProjectsCatalog[0] ||
+    WORK_PROJECTS[0];
+
+  const isDesktopLockedViewportTab =
+    activeTab === 'home' || activeTab === 'about' || activeTab === 'policies';
 
   return (
     <AuthProvider>
       <div
         id="app-root-wrapper"
-        className={`w-full bg-radial from-[#F4F8FB] via-[#EAF2F9] to-[#E2EDF7] text-[#1E3A5F] flex flex-col justify-between relative selection:bg-[#38BDF8]/30 selection:text-[#1E3A5F] ${
-          isNoScrollTab
-            ? 'min-h-screen md:h-screen md:max-h-screen md:overflow-hidden overflow-x-hidden'
-            : 'min-h-screen overflow-x-hidden'
+        className={`w-full bg-radial from-[#F4F8FB] via-[#EAF2F9] to-[#E2EDF7] text-[#1E3A5F] flex flex-col justify-between relative selection:bg-[#38BDF8]/30 selection:text-[#1E3A5F] overflow-x-hidden ${
+          isDesktopLockedViewportTab
+            ? 'min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden'
+            : 'min-h-screen'
         }`}
       >
         {/* Top Header Navigation (Policies intentionally excluded from header nav) */}
         <Header
           activeTab={activeTab}
           onSelectTab={handleSelectTab}
-          onOpenHire={() => setIsHireOpen(true)}
+          onOpenHire={() => handleOpenHire()}
         />
 
         {/* Tab View Content */}
         {activeTab === 'home' && !hiddenPages['homepage'] && (
           <main
             id="hero-main"
-            className="w-full max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 flex-1 min-h-0 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-6 lg:gap-8 relative z-10 overflow-visible"
+            className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-2 sm:py-4 lg:py-0 flex-1 min-h-0 flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6 lg:gap-8 relative z-10 overflow-visible"
           >
             {/* Left Side: Status Badge, Typewriter Heading, Bio, CTA, & Live Metrics */}
-            <HeroLeft onOpenHire={() => setIsHireOpen(true)} />
+            <HeroLeft onOpenHire={() => handleOpenHire()} />
 
             {/* Right Side: Concentric Orbiting Partner Store Badges + Center Portrait */}
             <div
               id="hero-right-stage"
-              className="flex-1 flex items-center justify-center w-full h-[320px] sm:h-[360px] md:h-full min-h-0 relative overflow-visible"
+              className="flex-none lg:flex-1 flex items-center justify-center w-full h-[310px] sm:h-[400px] md:h-[460px] lg:h-full min-h-0 relative overflow-visible"
             >
               <CirclesVisualization />
             </div>
@@ -210,27 +320,51 @@ export const App: React.FC = () => {
         )}
 
         {activeTab === 'about' && !hiddenPages['about'] && (
-          <div className="flex-1 min-h-0 overflow-y-auto flex flex-col">
+          <div className="flex-1 min-h-0 lg:overflow-y-auto flex flex-col">
             <AboutPage
-              onOpenHire={() => setIsHireOpen(true)}
+              onOpenHire={() => handleOpenHire()}
               onGoToWork={() => handleSelectTab('work')}
             />
           </div>
         )}
 
         {activeTab === 'work' && !hiddenPages['work'] && (
-          <WorkPage onOpenHire={() => setIsHireOpen(true)} />
+          <WorkPage
+            onOpenHire={() => handleOpenHire()}
+            onSelectProject={handleSelectProject}
+          />
+        )}
+
+        {activeTab === 'work-detail' && !hiddenPages['work'] && activeProject && (
+          <WorkProjectDetailPage
+            project={activeProject}
+            allProjects={workProjectsCatalog}
+            onBackToWork={() => handleSelectTab('work')}
+            onSelectProject={(proj) => handleSelectProject(proj, workProjectsCatalog)}
+            onOpenHire={(ctx) => handleOpenHire(ctx)}
+            onOpenPolicies={handleOpenPolicies}
+          />
         )}
 
         {activeTab === 'blog' && !isBlogHidden && (
           <BlogPage
-            onOpenHire={() => setIsHireOpen(true)}
+            onOpenHire={() => handleOpenHire()}
             onNavigateToWork={() => handleSelectTab('work')}
           />
         )}
 
+        {activeTab === 'hire' && (
+          <HireMePage
+            initialContext={hireContext}
+            onClearContext={() => setHireContext(null)}
+            onBackHome={() => handleSelectTab('home')}
+            onGoToWork={() => handleSelectTab('work')}
+            onOpenPolicies={handleOpenPolicies}
+          />
+        )}
+
         {activeTab === 'policies' && (
-          <div className="flex-1 min-h-0 overflow-y-auto flex flex-col">
+          <div className="flex-1 min-h-0 lg:overflow-y-auto flex flex-col">
             <LegalPoliciesPage
               initialPolicy={activePolicyTab}
               onBackHome={() => handleSelectTab('home')}
@@ -241,14 +375,13 @@ export const App: React.FC = () => {
         {/* Bottom Logo Marquee + 1-Second Flipping CONNECT Socials + Copyright & Policy Link */}
         <LogoTicker onOpenLegalPolicies={handleOpenPolicies} />
 
-        {/* Interactive Modals */}
-        <ContactModal isOpen={isHireOpen} onClose={() => setIsHireOpen(false)} />
+        {/* Secondary Interactive Modals */}
         <ResumeModal
           isOpen={isResumeOpen}
           onClose={() => setIsResumeOpen(false)}
           onOpenHire={() => {
             setIsResumeOpen(false);
-            setIsHireOpen(true);
+            handleOpenHire();
           }}
         />
         <WorkModal
@@ -256,7 +389,7 @@ export const App: React.FC = () => {
           onClose={() => setIsWorkOpen(false)}
           onOpenHire={() => {
             setIsWorkOpen(false);
-            setIsHireOpen(true);
+            handleOpenHire();
           }}
         />
       </div>

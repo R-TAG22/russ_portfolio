@@ -26,6 +26,7 @@ import { contentService } from '../cms/services/ContentServiceFactory';
 
 interface WorkPageProps {
   onOpenHire: () => void;
+  onSelectProject?: (project: WorkProject, allProjects: WorkProject[]) => void;
 }
 
 export interface WorkImageItem {
@@ -391,6 +392,7 @@ const BrowserWorkCard: React.FC<BrowserWorkCardProps> = ({
   const isMultiple = photoCount > 1;
 
   const [activeSlide, setActiveSlide] = useState(0);
+  const [imgFailed, setImgFailed] = useState<Record<string, boolean>>({});
 
   const handlePrevSlide = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -405,10 +407,22 @@ const BrowserWorkCard: React.FC<BrowserWorkCardProps> = ({
   const currentImage = allImages[activeSlide] || allImages[0];
 
   return (
-    <article className="rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+    <article
+      onClick={() => onOpenCaseStudy(project)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpenCaseStudy(project);
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${project.title} project page`}
+      className="rounded-2xl sm:rounded-3xl bg-white border border-[#BCD5E6] hover:border-[#0EA5E9] shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9]"
+    >
       <div>
         {/* macOS Browser Header Frame */}
-        <div className="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between text-[11px] select-none">
+        <div className="bg-white border-b border-slate-200 px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 text-[11px] select-none">
           {/* Left Traffic Light Dots */}
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444] border border-red-600/20" />
@@ -430,17 +444,25 @@ const BrowserWorkCard: React.FC<BrowserWorkCardProps> = ({
 
         {/* Viewport / Mockup Preview Area with Slideshow */}
         <div
-          onClick={() => onOpenGallery(project, activeSlide)}
-          className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900 select-none cursor-pointer group/slide"
-          title={isMultiple ? `Slide ${activeSlide + 1} of ${photoCount} • Click to open full gallery` : "Click to view proof photo"}
+          className="relative aspect-[16/10] w-full overflow-hidden bg-[#1E3A5F] select-none cursor-pointer group/slide"
+          title={`Open ${project.title} project page`}
         >
-          <img
-            key={currentImage.url}
-            src={currentImage.url}
-            alt={currentImage.caption || project.title}
-            className="w-full h-full object-cover object-top transition-all duration-500 animate-fade-in group-hover/slide:scale-103"
-            referrerPolicy="no-referrer"
-          />
+          {!imgFailed[currentImage.url] ? (
+            <img
+              key={currentImage.url}
+              src={currentImage.url}
+              alt={currentImage.caption || project.title}
+              onError={() => setImgFailed((prev) => ({ ...prev, [currentImage.url]: true }))}
+              className="w-full h-full object-cover object-top transition-all duration-500 animate-fade-in group-hover/slide:scale-103"
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#1E3A5F] via-[#2D5D86] to-[#0F2744] text-white">
+              <Layers className="w-8 h-8 text-[#38BDF8] mb-2" />
+              <div className="font-urbanist font-extrabold text-sm tracking-tight">{project.title}</div>
+              <div className="text-[10px] font-mono text-[#BAE6FD] mt-0.5">{project.domainUrl}</div>
+            </div>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/25 pointer-events-none" />
 
           {/* Floating Category Pill (Top-Left) */}
@@ -540,23 +562,31 @@ const BrowserWorkCard: React.FC<BrowserWorkCardProps> = ({
       </div>
 
       {/* Card Action Buttons (Footer) */}
-      <div className="px-5 sm:px-6 pb-5 pt-1 flex items-center gap-2">
+      <div className="px-4 sm:px-6 pb-5 pt-1 flex items-center gap-2">
         <button
           type="button"
-          onClick={() => onOpenCaseStudy(project)}
-          className="flex-1 py-2.5 rounded-xl bg-[#143020] hover:bg-[#1E442D] text-white font-extrabold text-[11px] tracking-wider uppercase flex items-center justify-center transition-all cursor-pointer shadow-xs"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenCaseStudy(project);
+          }}
+          className="flex-1 py-2.5 px-3 rounded-xl bg-[#1E3A5F] hover:bg-[#2D5D86] text-white font-extrabold text-[11px] tracking-wider uppercase flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs whitespace-nowrap"
         >
-          Case Study
+          <span>View Project</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#7DD3FC]" />
         </button>
 
         <button
           type="button"
-          onClick={() => onOpenGallery(project, 0)}
-          className="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 font-extrabold text-[11px] tracking-wider uppercase flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenGallery(project, 0);
+          }}
+          className="px-3 py-2.5 rounded-xl border border-[#BCD5E6] hover:border-[#1E3A5F] hover:bg-[#EFF6FB] text-[#1E3A5F] font-extrabold text-[11px] tracking-wider uppercase flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs whitespace-nowrap shrink-0"
           title="View Proof of Work Images"
         >
           <ImageIcon className="w-3.5 h-3.5 text-[#0EA5E9]" />
-          <span>Gallery ({photoCount})</span>
+          <span className="hidden xs:inline sm:inline">Gallery ({photoCount})</span>
+          <span className="xs:hidden sm:hidden">{photoCount}</span>
         </button>
 
         {project.url ? (
@@ -564,7 +594,8 @@ const BrowserWorkCard: React.FC<BrowserWorkCardProps> = ({
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10 h-10 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all cursor-pointer shrink-0"
+            onClick={(e) => e.stopPropagation()}
+            className="w-10 h-10 rounded-xl border border-[#BCD5E6] hover:border-[#1E3A5F] hover:bg-[#EFF6FB] flex items-center justify-center text-[#2D5D86] hover:text-[#1E3A5F] transition-all cursor-pointer shrink-0"
             title="Open Live Storefront"
           >
             <ExternalLink className="w-3.5 h-3.5" />
@@ -572,8 +603,11 @@ const BrowserWorkCard: React.FC<BrowserWorkCardProps> = ({
         ) : (
           <button
             type="button"
-            onClick={() => onOpenCaseStudy(project)}
-            className="w-10 h-10 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all cursor-pointer shrink-0"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenCaseStudy(project);
+            }}
+            className="w-10 h-10 rounded-xl border border-[#BCD5E6] hover:border-[#1E3A5F] hover:bg-[#EFF6FB] flex items-center justify-center text-[#2D5D86] hover:text-[#1E3A5F] transition-all cursor-pointer shrink-0"
           >
             <ExternalLink className="w-3.5 h-3.5" />
           </button>
@@ -586,7 +620,7 @@ const BrowserWorkCard: React.FC<BrowserWorkCardProps> = ({
 // =========================================================================
 // MAIN WORK PAGE COMPONENT
 // =========================================================================
-export const WorkPage: React.FC<WorkPageProps> = ({ onOpenHire }) => {
+export const WorkPage: React.FC<WorkPageProps> = ({ onOpenHire, onSelectProject }) => {
   const [projectsList, setProjectsList] = useState<WorkProject[]>(WORK_PROJECTS);
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
@@ -791,12 +825,18 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onOpenHire }) => {
 
       {/* Grid of Browser Window Cards (Sample Work Cards) */}
       <section id="work-grid" className="w-full">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-stretch">
           {filteredProjects.map((project) => (
             <BrowserWorkCard
               key={project.id}
               project={project}
-              onOpenCaseStudy={(p) => setActiveCaseStudy(p)}
+              onOpenCaseStudy={(p) => {
+                if (onSelectProject) {
+                  onSelectProject(p, projectsList);
+                } else {
+                  setActiveCaseStudy(p);
+                }
+              }}
               onOpenGallery={(p, initialIdx) => {
                 setActiveProofProject(p);
                 setActiveProofIndex(initialIdx || 0);
@@ -1112,17 +1152,21 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onOpenHire }) => {
               )}
 
               {/* Gallery Footer Bar */}
-              <div className="px-5 py-3 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-3 text-xs">
+              <div className="px-4 sm:px-5 py-3 bg-slate-900 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <button
                   type="button"
                   onClick={() => {
                     const target = activeProofProject;
                     setActiveProofProject(null);
-                    setActiveCaseStudy(target);
+                    if (onSelectProject) {
+                      onSelectProject(target, projectsList);
+                    } else {
+                      setActiveCaseStudy(target);
+                    }
                   }}
                   className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-colors cursor-pointer"
                 >
-                  View Full Case Study
+                  Open Project Page
                 </button>
 
                 <div className="flex items-center gap-2">

@@ -322,8 +322,8 @@
   border-radius: 50px;
   background-color: var(--steel-dark);
   color: #FFFFFF;
-  padding: 12px 26px;
-  font-size: 15px;
+  padding: 10px 22px;
+  font-size: 14px;
   font-weight: 600;
   z-index: 1;
   transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
@@ -331,6 +331,13 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 16px rgba(30, 58, 95, 0.25);
+}
+
+@media (min-width: 640px) {
+  .btn-join {
+    padding: 12px 26px;
+    font-size: 15px;
+  }
 }
 
 .btn-join::after {
@@ -363,8 +370,8 @@
   border-radius: 50px;
   background-color: var(--steel-dark);
   color: #FFFFFF;
-  padding: 14px 28px;
-  font-size: 16px;
+  padding: 12px 22px;
+  font-size: 14px;
   font-weight: 600;
   z-index: 1;
   transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
@@ -373,6 +380,13 @@
   justify-content: center;
   gap: 8px;
   box-shadow: 0 6px 22px rgba(30, 58, 95, 0.28);
+}
+
+@media (min-width: 640px) {
+  .btn-start {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
 }
 
 .btn-start::after {
@@ -428,4 +442,15 @@
 .ticker-mask {
   mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-connect-wave,
+  .animate-hero-morph,
+  .animate-hero-glow,
+  .animate-ticker,
+  .spin-cw-inline,
+  .spin-ccw-inline {
+    animation: none !important;
+  }
 }

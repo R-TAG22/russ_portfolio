@@ -38,7 +38,7 @@ export const HeroLeft: React.FC<HeroLeftProps> = ({ onOpenHire }) => {
   return (
     <div
       id="hero-left-section"
-      className="flex-none md:flex-[1_1_52%] lg:flex-[0_1_640px] w-full md:min-w-0 max-w-[660px] pt-2 sm:pt-4 lg:pt-6 flex flex-col items-start z-20 animate-fade-up font-inter"
+      className="flex-none lg:flex-[1_1_48%] xl:flex-[0_1_640px] w-full min-w-0 max-w-[660px] pt-1 sm:pt-3 lg:pt-4 flex flex-col items-start z-20 animate-fade-up font-inter"
       style={{
         animationDuration: '0.8s',
         animationTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
@@ -47,16 +47,17 @@ export const HeroLeft: React.FC<HeroLeftProps> = ({ onOpenHire }) => {
       {/* Remote Availability Status Badge */}
       <div
         id="hero-availability-badge"
-        className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#BCD5E6] shadow-xs text-[11px] sm:text-[12px] font-bold text-[#1E3A5F] mb-2 sm:mb-3 select-none backdrop-blur-xs"
+        className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-white/90 border border-[#BCD5E6] shadow-xs text-[11px] sm:text-xs font-bold text-[#1E3A5F] mb-2 sm:mb-3 select-none backdrop-blur-xs"
       >
-        <span className="w-2 h-2 rounded-full bg-[#0EA5E9] shadow-[0_0_8px_#38BDF8] animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-[#0EA5E9] shadow-[0_0_8px_#38BDF8] animate-pulse shrink-0" />
         <span>Available for Remote Work</span>
       </div>
 
       {/* Client Magnet Typewriter Heading */}
       <h1
         id="hero-main-heading"
-        className="font-urbanist font-extrabold text-[32px] sm:text-[42px] md:text-[48px] lg:text-[52px] xl:text-[56px] leading-[1.08] tracking-[-1.5px] min-h-[70px] sm:min-h-[90px] lg:min-h-[105px]"
+        className="font-urbanist font-extrabold text-[clamp(1.85rem,4.6vw,3.5rem)] leading-[1.08] tracking-[-0.03em] min-h-[2.25em] w-full"
+        style={{ textWrap: 'balance' }}
       >
         <span className="text-[#1E3A5F]">{typedMainText}</span>
         <span className="text-[#2D5D86]">{typedHighlightText}</span>
@@ -94,7 +95,7 @@ export const HeroLeft: React.FC<HeroLeftProps> = ({ onOpenHire }) => {
             id="start-project-btn"
             type="button"
             onClick={onOpenHire}
-            className="btn-start cursor-pointer group px-7 py-3 select-none"
+            className="btn-start cursor-pointer group px-6 sm:px-7 py-2.5 sm:py-3 select-none whitespace-nowrap"
           >
             <span className="relative z-10 font-bold text-sm sm:text-base flex items-center gap-2 text-white">
               <Mail className="w-4 h-4 text-[#7DD3FC]" />
@@ -108,7 +109,7 @@ export const HeroLeft: React.FC<HeroLeftProps> = ({ onOpenHire }) => {
       {/* Bottom Live Metrics */}
       <div
         id="hero-metrics-grid"
-        className="mt-5 sm:mt-7 pt-3 border-t border-[#BCD5E6]/70 grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-lg animate-fade-up"
+        className="mt-5 sm:mt-6 pt-3 border-t border-[#BCD5E6]/70 grid grid-cols-3 gap-2.5 sm:gap-5 w-full max-w-lg animate-fade-up"
         style={{
           animationDelay: '0.4s',
           animationFillMode: 'forwards',
@@ -117,11 +118,11 @@ export const HeroLeft: React.FC<HeroLeftProps> = ({ onOpenHire }) => {
         }}
       >
         {METRICS.map((m) => (
-          <div key={m.id} id={`metric-${m.id}`} className="space-y-0.5">
-            <div className="font-urbanist font-extrabold text-2xl sm:text-3xl text-[#1E3A5F] tracking-tight flex items-baseline gap-1">
+          <div key={m.id} id={`metric-${m.id}`} className="space-y-0.5 min-w-0">
+            <div className="font-urbanist font-extrabold text-xl sm:text-2xl lg:text-3xl text-[#1E3A5F] tracking-tight tabular-nums leading-none">
               <span>{m.value}</span>
             </div>
-            <div className="text-[11px] sm:text-xs font-bold text-[#2D5D86] leading-tight">
+            <div className="text-[10.5px] sm:text-xs font-bold text-[#2D5D86] leading-tight">
               {m.label}
             </div>
           </div>

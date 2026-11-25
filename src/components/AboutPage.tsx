@@ -28,8 +28,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHire, onGoToWork }) 
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         
         {/* Left Column: Portrait Showcase with Random Shape Animation (5 Cols on Large Screen) */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center lg:sticky lg:top-24">
-          <div className="w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] lg:w-[460px] lg:h-[460px] xl:w-[490px] xl:h-[490px] max-w-full flex items-center justify-center">
+        <div className="lg:col-span-5 flex flex-col items-center justify-center lg:sticky lg:top-8 min-w-0">
+          <div className="w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] lg:w-[400px] lg:h-[400px] xl:w-[470px] xl:h-[470px] max-w-full flex items-center justify-center">
             <AboutPortrait
               className="w-full h-full"
               enableRandomShapeInteraction={true}
@@ -38,7 +38,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHire, onGoToWork }) 
         </div>
 
         {/* Right Column: Bio, Unified Background, Skills & Experience (7 Cols on Large Screen) */}
-        <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
+        <div className="lg:col-span-7 flex flex-col justify-center space-y-4 min-w-0">
           
           {/* Header Title & Status */}
           <div>
