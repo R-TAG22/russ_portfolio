@@ -29,46 +29,194 @@ export interface WorkCaseStudyDetail {
 }
 
 const CASE_STUDY_PROFILES: Record<string, WorkCaseStudyDetail> = {
-  'gold-and-grove': {
-    id: 'gold-and-grove',
-    sector: 'Skin Nutrition & Botanical Supplements',
-    role: 'Subscription Funnel & Storefront Optimization Lead',
-    timeline: 'Ongoing Optimization · Shopify Plus',
-    platformSummary: 'Shopify Plus · Recharge API · Klaviyo',
+  'madera-bands': {
+    id: 'madera-bands',
+    sector: 'Handcrafted Alternative Wedding Bands & Lifestyle Jewelry',
+    role: 'Social Media Manager Assistant',
+    timeline: 'Social Media Content, Planning & Strategy · DTC Jewelry',
+    platformSummary: 'Instagram · TikTok · Facebook · Content Calendar · Reels & Creative Strategy',
     summaryLead:
-      'Transformed a botanical supplement storefront into a frictionless recurring-revenue engine with verified clinical ingredient disclosures and sub-600ms mobile product pages.',
-    challengeTitle: 'High mobile bounce and fragmented subscription management',
+      'Supported Madera Bands (maderabands.com) as Social Media Manager Assistant—handling end-to-end content creation, monthly editorial planning, short-form campaign concepts, and growth strategy for handcrafted wood, meteorite, and tungsten wedding bands.',
+    challengeTitle: 'Building consistent visual storytelling and campaign momentum for non-traditional wedding rings',
     challengeBody:
-      'Prospective supplement buyers on mobile faced slow product detail pages, opaque ingredient tables, and a clunky Recharge portal that triggered avoidable cancellations instead of skip or cadence adjustments.',
+      'Alternative wedding bands made from rare woods, Gibeon meteorite, deer antler, and brushed tungsten rely heavily on visual craftsmanship and emotional couple storytelling to earn trust online. Maintaining a steady cadence of fresh Reels, product spotlights, and seasonal campaigns required disciplined planning and creative strategy.',
     kpis: [
-      { value: '+220%', label: 'Subscription Retention', context: 'Post-portal overhaul 90-day cohort' },
-      { value: '99/100', label: 'Core Web Vitals', context: 'Mobile Lighthouse performance audit' },
-      { value: '-34%', label: 'Mobile Checkout Drop-Off', context: 'Slide-out cart & bundle drawer' },
-      { value: '<600ms', label: 'Mobile PDP Render', context: 'Compressed assets & lean Liquid' },
+      { value: 'End-to-End', label: 'Content Creation', context: 'Reels, TikToks, carousels & lifestyle copy' },
+      { value: 'Monthly', label: 'Editorial Planning', context: 'Structured calendars for launches & promos' },
+      { value: 'Multi-Channel', label: 'Social Strategy', context: 'Instagram, TikTok & Facebook growth cadence' },
+      { value: '100%', label: 'Brand Voice Cohesion', context: 'Consistent aesthetic across every campaign' },
     ],
     phases: [
       {
         step: '01',
-        title: 'Catalog & Compliance Architecture',
+        title: 'Content Creation & Visual Storytelling',
         detail:
-          'Structured standardized supplement facts panels, clinical ingredient citations, and allergen disclosures inside Shopify metafields for consistent rendering across every SKU.',
+          'Produced engaging short-form videos, photo carousels, and story graphics highlighting Madera Bands’ distinctive wood inlays, meteorite textures, engraving options, and matching couple ring sets.',
       },
       {
         step: '02',
-        title: 'Recharge Recurring Portal Engineering',
+        title: 'Editorial Calendar & Campaign Planning',
         detail:
-          'Implemented 1-click delivery delay, flavor/formula swap, and multi-bottle tier savings inside a mobile-first customer portal designed to preserve active subscribers.',
+          'Mapped structured weekly and monthly content calendars coordinating engagement season themes, new collection drops, customer spotlights, and promotional offers ahead of schedule.',
       },
       {
         step: '03',
-        title: 'Checkout Velocity & QA Monitoring',
+        title: 'Social Media Strategy & Community Engagement',
         detail:
-          'Deployed a sticky slide-out cart drawer with dynamic free-shipping thresholds and verified zero-CLS performance across iOS and Android viewports.',
+          'Researched trending formats and hooks, refined caption & hashtag frameworks, monitored audience insights, and supported active community engagement to turn social reach into storefront traffic.',
       },
     ],
-    operationalTools: ['Shopify Plus', 'Recharge Subscriptions', 'Klaviyo Flows', 'Metafield Schemas', 'Core Web Vitals QA'],
+    operationalTools: [
+      'Social Media Content Strategy',
+      'Short-Form Reels & TikTok Creation',
+      'Editorial Content Calendars',
+      'Copywriting & Hook Optimization',
+      'Community & Engagement Ops',
+      'Analytics & Performance Tracking',
+    ],
+    hireService: 'Social Media Management & Content Operations',
+    hireNote: 'Interested in social media content creation, editorial planning, and strategy support similar to Madera Bands.',
+  },
+  'skin-by-brownlee': {
+    id: 'skin-by-brownlee',
+    sector: 'Clinical Skincare DTC & Esthetician Commerce',
+    role: 'Storefront Optimization & Catalog Operations Specialist',
+    timeline: 'Storefront Operations · Shopify DTC',
+    platformSummary: 'Shopify · Custom Page Templates · Listing Governance · Inventory Sync',
+    summaryLead:
+      'Structured custom Shopify page templates, clinical skincare product listing governance, and compliant checkout flows for Skin by Brownlee & Co., increasing catalog launch velocity by 40%.',
+    challengeTitle: 'Fragmented product listings and inconsistent regimen templates slowing launches',
+    challengeBody:
+      'As an established clinical acne-clearing skincare brand expanded its product line and routine kits, inconsistent product page layouts, manual inventory updates, and scattered ingredient disclosures created friction for both shoppers and internal fulfillment.',
+    kpis: [
+      { value: '+40%', label: 'Launch Velocity Lift', context: 'Standardized SKU & template publishing' },
+      { value: '100%', label: 'Listing Compliance', context: 'Verified ingredient & claim governance' },
+      { value: '99/100', label: 'Core Web Vitals', context: 'Clean mobile PDP & asset compression' },
+      { value: 'Real-Time', label: 'Inventory Parity', context: 'Synced kits, serums & replenishment SKUs' },
+    ],
+    phases: [
+      {
+        step: '01',
+        title: 'Custom Storefront Page Templates',
+        detail:
+          'Structured reusable Shopify product and landing templates with clear skin-concern guidance, step-by-step usage instructions, and clean mobile hierarchy.',
+      },
+      {
+        step: '02',
+        title: 'Product Listing & Claim Governance',
+        detail:
+          'Audited titles, active ingredient panels, SEO metadata, and collection filters to maintain strict skincare compliance and effortless product discovery.',
+      },
+      {
+        step: '03',
+        title: 'Inventory Sync & Checkout Optimization',
+        detail:
+          'Tightened bundle-to-component stock synchronization and streamlined cart-to-checkout flows to eliminate oversells during promotional campaigns.',
+      },
+    ],
+    operationalTools: [
+      'Shopify Storefront',
+      'Custom Liquid Templates',
+      'Listing Compliance Governance',
+      'Inventory & Bundle Sync',
+      'Product Media Retouching',
+    ],
     hireService: 'Shopify / E-commerce Management',
-    hireNote: 'Interested in similar subscription funnel and Shopify storefront optimization like Gold & Grove.',
+    hireNote: 'Interested in clinical skincare storefront operations, templates, and listing governance similar to Skin by Brownlee & Co.',
+  },
+  'canton-roast': {
+    id: 'canton-roast',
+    sector: 'Authentic Cantonese Culinary & Online Ordering',
+    role: 'Online Ordering Architecture & Digital Operations Specialist',
+    timeline: 'Digital Storefront & Menu Operations · E-Commerce',
+    platformSummary: 'Online Ordering UX · Menu Matrix Architecture · Catering Workflows',
+    summaryLead:
+      'Engineered an appetizing, high-clarity online ordering storefront and structured menu catalog for Canton Roast, streamlining roast meat platters, portion modifiers, and catering pickups.',
+    challengeTitle: 'Complex roast portion modifiers and catering bundles causing phone-order bottlenecks',
+    challengeBody:
+      'Traditional Cantonese roast menus involve whole/half/pound cuts, bone-in vs. boneless prep, sauce pairings, and timed pickup windows—creating friction when customers tried to order online on mobile.',
+    kpis: [
+      { value: '+165%', label: 'Online Order Velocity', context: 'Shifted phone inquiries to self-serve web' },
+      { value: '98/100', label: 'Mobile Speed Audit', context: 'Fast menu browsing on cellular data' },
+      { value: '100%', label: 'Menu & Modifier Parity', context: 'Standardized cuts, sides & platter combos' },
+      { value: '<30s', label: 'Mobile Reorder Flow', context: 'Streamlined platter selection & checkout' },
+    ],
+    phases: [
+      {
+        step: '01',
+        title: 'Menu & Modifier Taxonomy Cleanup',
+        detail:
+          'Normalized roast duck, char siu, crispy pork belly, and family feast listings with clear portion weights, add-on sides, and prep notes.',
+      },
+      {
+        step: '02',
+        title: 'Mobile-First Ordering & Visual Proof',
+        detail:
+          'Paired crisp dish photography with clean category jump navigation and intuitive combo builders so hungry diners check out effortlessly from any phone.',
+      },
+      {
+        step: '03',
+        title: 'Catering & Scheduled Pickup Operations',
+        detail:
+          'Organized party tray listings, lead-time disclosures, and clean order confirmation details to cut manual back-of-house clarification calls.',
+      },
+    ],
+    operationalTools: [
+      'Online Ordering Storefront',
+      'Menu & Modifier Matrices',
+      'Mobile Checkout Ergonomics',
+      'Food Photography Merchandising',
+      'Catering Workflow Setup',
+    ],
+    hireService: 'Shopify / E-commerce Management',
+    hireNote: 'Looking for clean online ordering storefront setup and menu/catalog structuring similar to Canton Roast.',
+  },
+  'sultans-fine-fabrics': {
+    id: 'sultans-fine-fabrics',
+    sector: 'Luxury Upholstery, Drapery & Fine Textiles',
+    role: 'Catalog Audit & Bulk Flat-File Architecture Lead',
+    timeline: 'Full Catalog Rationalization · 3,000+ SKU Audit',
+    platformSummary: 'Shopify Plus · Bulk CSV Flat-Files · Swatch & Yardage Taxonomy',
+    summaryLead:
+      'Executed a comprehensive 3,000+ variant inventory audit, SKU rationalization, and bulk CSV flat-file ingestion pipeline for Sultan’s Fine Fabrics to eliminate catalog deadlocks.',
+    challengeTitle: '3,000+ textile variants suffering from duplicate SKUs and broken attribute filters',
+    challengeBody:
+      'Luxury fabrics span fiber content, weave pattern, rub count, width, colorway, and yardage vs. sample swatch pricing. Legacy imports left behind inconsistent tags, orphaned variants, and broken collection filters.',
+    kpis: [
+      { value: '3,000+', label: 'Variants Audited', context: 'Full catalog rationalization & cleanup' },
+      { value: '100%', label: 'Flat-File Schema Parity', context: 'Validated CSV ingestion pipelines' },
+      { value: '0', label: 'Catalog Import Deadlocks', context: 'Eliminated duplicate handle collisions' },
+      { value: '100%', label: 'Color & Weave Filtering', context: 'Normalized textile attribute taxonomy' },
+    ],
+    phases: [
+      {
+        step: '01',
+        title: '3,000+ SKU Inventory & Taxonomy Audit',
+        detail:
+          'Audited every active fabric bolt and colorway variant to uncover duplicate SKUs, missing composition specs, and mismatched yardage/swatch options.',
+      },
+      {
+        step: '02',
+        title: 'Multi-Variant Matrix & Attribute Mapping',
+        detail:
+          'Standardized naming conventions, fiber composition metafields, color families, and collection filter rules for interior designers and retail buyers.',
+      },
+      {
+        step: '03',
+        title: 'Bulk CSV Flat-File Ingestion Pipeline',
+        detail:
+          'Built repeatable pre-validated CSV flat-file templates so new seasonal fabric mills and price updates publish cleanly in bulk with zero catalog errors.',
+      },
+    ],
+    operationalTools: [
+      'Shopify Plus',
+      'Bulk CSV Flat-Files',
+      '3,000+ SKU Catalog Audit',
+      'Multi-Variant Taxonomy',
+      'Attribute & Swatch Mapping',
+    ],
+    hireService: 'Product Listing & Catalog Cleanup',
+    hireNote: 'Interested in a large-scale SKU catalog audit, CSV flat-file cleanup, and variant taxonomy overhaul like Sultan’s Fine Fabrics.',
   },
   'premium-trends': {
     id: 'premium-trends',
@@ -110,170 +258,6 @@ const CASE_STUDY_PROFILES: Record<string, WorkCaseStudyDetail> = {
     operationalTools: ['React Storefront', 'Instant Search Indexing', 'Stripe Express', '3PL Inventory Sync', 'Bulk CSV Operations'],
     hireService: 'Product Listing & Catalog Cleanup',
     hireNote: 'Looking for high-velocity DTC catalog architecture and mobile checkout optimization similar to Premium Trends Shop.',
-  },
-  'rosemira-organics': {
-    id: 'rosemira-organics',
-    sector: 'Doctor-Formulated Organic Apothecary',
-    role: 'Digital Apothecary & AOV Architecture Specialist',
-    timeline: 'Storefront Redesign · Certified Organic Skincare',
-    platformSummary: 'Shopify Storefront · Routine Builder · Certification Metafields',
-    summaryLead:
-      'Crafted a calm, high-trust digital apothecary experience featuring guided skincare regimen builders, transparent organic certifications, and tiered order incentives.',
-    challengeTitle: 'Customers struggling to pair multi-step botanical routines',
-    challengeBody:
-      'Sensitive-skin shoppers felt overwhelmed by a deep handcrafted catalog, leading to single-item carts and repetitive pre-purchase support tickets asking which cleansers and serums paired safely.',
-    kpis: [
-      { value: '+64%', label: 'Average Order Value', context: 'Multi-step regimen & GWP tiers' },
-      { value: '100/100', label: 'Best Practices Audit', context: 'Clean semantic markup & security' },
-      { value: '3.2x', label: 'Bundle Attach Rate', context: 'Guided skincare routine builder' },
-      { value: '-41%', label: 'Pre-Sale Support Tickets', context: 'Structured ingredient disclosures' },
-    ],
-    phases: [
-      {
-        step: '01',
-        title: 'Taxonomy & Skin-Type Attribute Mapping',
-        detail:
-          'Audited every SKU to map skin sensitivities, active botanicals, USDA Organic seals, and cruelty-free verification badges into structured metafields.',
-      },
-      {
-        step: '02',
-        title: 'Interactive Holistic Regimen Builder',
-        detail:
-          'Designed an intuitive routine consultation flow that pairs cleansers, toners, and treatments into ready-to-buy multi-step kits.',
-      },
-      {
-        step: '03',
-        title: 'Tiered Cart Progress & Merchandising',
-        detail:
-          'Introduced dynamic gift-with-purchase progress indicators and cross-sell recommendations tailored to the items already in the shopper bag.',
-      },
-    ],
-    operationalTools: ['Shopify Storefront', 'TypeScript UI', 'Metafield Governance', 'Routine Quiz Logic', 'CRO Merchandising'],
-    hireService: 'Shopify / E-commerce Management',
-    hireNote: 'Interested in a clean skincare storefront, routine builder, and AOV optimization similar to Rosemira Organics.',
-  },
-  'haoma-earth': {
-    id: 'haoma-earth',
-    sector: 'Holistic Luxury Botanicals',
-    role: 'Headless Storefront & B2B Portal Specialist',
-    timeline: 'Luxury Brand Transformation · DTC & Wholesale',
-    platformSummary: 'Headless Shopify · Fluid Motion · B2B Stockist Portal',
-    summaryLead:
-      'Elevated an editorial luxury skincare brand with unhurried botanical storytelling, responsive headless performance, and a dedicated wholesale portal for spa partners.',
-    challengeTitle: 'Balancing luxury editorial imagery with instant commerce speed',
-    challengeBody:
-      'High-resolution editorial photography previously weighed down mobile load times, while boutique spa stockists relied on manual PDF order sheets instead of self-serve wholesale ordering.',
-    kpis: [
-      { value: '+180%', label: 'Conversion Rate Lift', context: 'Streamlined headless checkout' },
-      { value: '99/100', label: 'Core Web Vitals', context: 'Optimized responsive media pipeline' },
-      { value: '24/7', label: 'Self-Serve B2B Orders', context: 'Dedicated spa & boutique portal' },
-      { value: '0', label: 'Layout Shift Regressions', context: 'Strict aspect-ratio media framing' },
-    ],
-    phases: [
-      {
-        step: '01',
-        title: 'Editorial Media Compression & Framing',
-        detail:
-          'Rebuilt the media delivery workflow with crisp responsive aspect ratios and automated format optimization so luxury visuals load instantaneously.',
-      },
-      {
-        step: '02',
-        title: 'Frictionless Headless Checkout Flow',
-        detail:
-          'Paired subtle, low-latency motion transitions with clear add-to-bag ergonomics across desktop and touch devices.',
-      },
-      {
-        step: '03',
-        title: 'Wholesale & Spa Stockist Integration',
-        detail:
-          'Implemented tiered B2B pricing matrices, case-pack minimums, and streamlined reorder forms for boutique retail accounts.',
-      },
-    ],
-    operationalTools: ['Headless Shopify', 'Responsive Media Pipeline', 'B2B Wholesale Pricing', 'Tailwind CSS', 'Motion Systems'],
-    hireService: 'Shopify / E-commerce Management',
-    hireNote: 'Interested in luxury DTC storefront optimization and B2B wholesale setup similar to Haoma Earth.',
-  },
-  'juice-beauty': {
-    id: 'juice-beauty',
-    sector: 'Organic Clinical Skincare & Clean Makeup',
-    role: 'Enterprise Catalog & Storefront Modernization Lead',
-    timeline: 'Enterprise Migration · High-SKU Beauty',
-    platformSummary: 'Enterprise Commerce · Hydrogen / GraphQL · Shade Finder',
-    summaryLead:
-      'Modernized a heavy legacy enterprise beauty storefront into a fast, modular commerce architecture equipped with clinical before/after proof tools and a shade-matching finder.',
-    challengeTitle: 'Bloated legacy scripts slowing down high-intent beauty shoppers',
-    challengeBody:
-      'Years of accumulated third-party apps created severe mobile sluggishness, inconsistent shade swatch mapping across makeup collections, and rising cart abandonment.',
-    kpis: [
-      { value: '+310%', label: 'Page Speed Lift', context: 'Legacy plugin consolidation' },
-      { value: '98/100', label: 'Mobile Vitals Score', context: 'Modular GraphQL storefront' },
-      { value: '94%', label: 'Shade Quiz Completion', context: 'Interactive foundation matcher' },
-      { value: '100%', label: 'Swatch Taxonomy Parity', context: 'Unified SKU color hex mapping' },
-    ],
-    phases: [
-      {
-        step: '01',
-        title: 'Legacy Script Audit & Component Refactor',
-        detail:
-          'Cataloged and replaced redundant third-party storefront widgets with lightweight modular components powered by structured GraphQL queries.',
-      },
-      {
-        step: '02',
-        title: 'Clinical Proof & Shade-Matching UX',
-        detail:
-          'Built responsive before/after comparison modules and a guided undertone shade finder directly linked to live variant inventory.',
-      },
-      {
-        step: '03',
-        title: 'Variant & Swatch Governance',
-        detail:
-          'Standardized color naming, undertone attributes, and bulk CSV update workflows so new seasonal releases publish cleanly in minutes.',
-      },
-    ],
-    operationalTools: ['Enterprise Shopify', 'Hydrogen & GraphQL', 'Swatch Matrix Governance', 'Performance Auditing', 'Bulk Catalog Ops'],
-    hireService: 'Shopify / E-commerce Management',
-    hireNote: 'Looking for enterprise storefront speed optimization and beauty catalog architecture like Juice Beauty.',
-  },
-  'doctors-select': {
-    id: 'doctors-select',
-    sector: 'Medical-Grade Compression & Diabetic Foot Support',
-    role: 'Accessible Commerce & Bundle Systems Architect',
-    timeline: 'Accessibility Overhaul · Healthcare DTC',
-    platformSummary: 'Accessible React UI · Shopify Storefront · Volume Bundles',
-    summaryLead:
-      'Engineered a WCAG AAA high-contrast storefront with an intuitive calf-and-shoe sizing calculator and automated multi-pack tiers built for senior and medical shoppers.',
-    challengeTitle: 'Sizing confusion driving avoidable returns and customer friction',
-    challengeBody:
-      'Shoppers purchasing therapeutic compression socks needed crystal-clear typography, effortless sizing guidance, and simple multi-pack discounts without decoding complicated charts.',
-    kpis: [
-      { value: '+142%', label: 'Multi-Pack Volume', context: '3-, 6-, and 12-pack bundle tiers' },
-      { value: '100/100', label: 'Accessibility Score', context: 'WCAG AAA contrast & focus states' },
-      { value: '-48%', label: 'Size-Related Returns', context: 'Interactive calf & shoe calculator' },
-      { value: '44px+', label: 'Touch Target Baseline', context: 'Senior-friendly mobile ergonomics' },
-    ],
-    phases: [
-      {
-        step: '01',
-        title: 'WCAG AAA Contrast & Legibility System',
-        detail:
-          'Rebuilt typography scales, focus indicators, and high-contrast interactive controls to guarantee comfortable reading across all screen sizes.',
-      },
-      {
-        step: '02',
-        title: 'Interactive Sizing Calculator',
-        detail:
-          'Developed a guided measurement tool translating shoe size and calf circumference directly into the exact recommended compression SKU.',
-      },
-      {
-        step: '03',
-        title: 'Automated Multi-Pack Bundle Architecture',
-        detail:
-          'Configured dynamic 3-pack, 6-pack, and 12-pack pricing tiers synced cleanly with warehouse pick-and-pack SKU codes.',
-      },
-    ],
-    operationalTools: ['Accessible UI / WCAG AAA', 'Shopify Storefront', 'Interactive Sizing Logic', 'Bundle SKU Mapping', 'Returns Reduction'],
-    hireService: 'Shopify / E-commerce Management',
-    hireNote: 'Interested in accessible storefront UX, sizing calculators, and multi-pack bundle architecture like Doctor’s Select.',
   },
   'willow-bath': {
     id: 'willow-bath',
@@ -357,92 +341,45 @@ const CASE_STUDY_PROFILES: Record<string, WorkCaseStudyDetail> = {
     hireService: 'Shopify / E-commerce Management',
     hireNote: 'Interested in TikTok Shop onboarding, FBT logistics, and SPS account health management similar to DIYative.',
   },
-  naturezway: {
-    id: 'naturezway',
-    sector: 'Eco-Friendly Home Goods & Zero-Plastic Refills',
-    role: 'Subscription Merchandising & Conversion Specialist',
-    timeline: 'DTC Growth Sprint · Sustainable Consumables',
-    platformSummary: 'Shopify Plus · Recharge Bundles · Eco-Impact Calculator',
-    summaryLead:
-      'Redesigned sustainable home-care product pages with flexible refill subscription cadences and a live plastic-savings calculator that boosted repeat ordering.',
-    challengeTitle: 'Converting one-time eco shoppers into predictable refill subscribers',
-    challengeBody:
-      'High-volume bamboo cleaning SKUs attracted paid-search traffic that bounced before understanding pack-size economics or recurring refill convenience.',
-    kpis: [
-      { value: '+88%', label: 'Customer Reorder Rate', context: 'Flexible Recharge refill cadences' },
-      { value: '99/100', label: 'Core Web Vitals', context: 'High-speed paid search landing pages' },
-      { value: '+22%', label: 'Paid Search CVR Lift', context: 'Clear pack pricing & eco proof' },
-      { value: '1-Click', label: 'Cadence Control', context: 'Skip, swap, or pause refill cycles' },
-    ],
-    phases: [
-      {
-        step: '01',
-        title: 'Pack Economics & Landing Page Hierarchy',
-        detail:
-          'Clarified per-unit value across single and multi-pack refill bundles so paid-search visitors immediately understood subscription savings.',
-      },
-      {
-        step: '02',
-        title: 'Interactive Eco-Impact Calculator',
-        detail:
-          'Added a clear visual readout estimating single-use plastic bottles avoided per recurring delivery to reinforce mission alignment at checkout.',
-      },
-      {
-        step: '03',
-        title: 'Subscription Bundle Builder',
-        detail:
-          'Configured mix-and-match refill kits integrated with Recharge delivery intervals and low-friction customer management controls.',
-      },
-    ],
-    operationalTools: ['Shopify Plus', 'Recharge Subscriptions', 'Bundle Pricing Logic', 'Paid Search LP CRO', 'Catalog Structuring'],
-    hireService: 'Shopify / E-commerce Management',
-    hireNote: 'Looking for subscription bundling and high-converting DTC product pages similar to NatureZway.',
-  },
-  'coalition-la': {
-    id: 'coalition-la',
-    sector: 'Cruelty-Free Outerwear & Contemporary Apparel',
-    role: 'Apparel Catalog Matrix & Launch Operations Lead',
-    timeline: 'Seasonal Line Releases · High-SKU Fashion',
-    platformSummary: 'Shopify Plus · Apparel Variant Matrices · Klaviyo Restock Flows',
-    summaryLead:
-      'Architected seasonal fast-fashion variant matrices, multi-angle garment swatch selectors, and automated pre-order / back-in-stock capture pipelines.',
-    challengeTitle: 'Launching hundreds of seasonal color-size SKUs without swatch errors',
-    challengeBody:
-      'Frequent outerwear drops across XS–XXL sizes and seasonal vegan-leather colorways caused swatch mismatches, slow bulk publishing, and missed demand when hero sizes sold out.',
-    kpis: [
-      { value: '+175%', label: 'Catalog Launch Velocity', context: 'Standardized seasonal flat-files' },
-      { value: '98/100', label: 'Lighthouse Score', context: 'Fast zoomable lookbook galleries' },
-      { value: '100%', label: 'Colorway Swatch Parity', context: 'Nested visual swatch governance' },
-      { value: 'Auto', label: 'Pre-Order & Restock Sync', context: 'Klaviyo back-in-stock triggers' },
-    ],
-    phases: [
-      {
-        step: '01',
-        title: 'Apparel Matrix & Flat-File Standardization',
-        detail:
-          'Built structured seasonal CSV templates locking down style codes, size scales, fabric specs, and colorway naming across hundreds of garments.',
-      },
-      {
-        step: '02',
-        title: 'Nested Swatch & Multi-Angle Gallery UX',
-        detail:
-          'Configured instant colorway switching and crisp multi-angle garment imagery so shoppers inspect fit and texture effortlessly on mobile.',
-      },
-      {
-        step: '03',
-        title: 'Pre-Order & Klaviyo Restock Automation',
-        detail:
-          'Connected sold-out size variants to automated Klaviyo waitlist capture and restock alerts, turning stockouts into guaranteed launch-day revenue.',
-      },
-    ],
-    operationalTools: ['Shopify Plus', 'Apparel Variant Matrices', 'Klaviyo Waitlist Flows', 'Bulk CSV Releases', 'Visual Swatch QA'],
-    hireService: 'Product Listing & Catalog Cleanup',
-    hireNote: 'Interested in apparel variant matrices, swatch selectors, and seasonal launch operations like Coalition LA.',
-  },
+};
+
+const DOMAIN_TO_PROFILE_ID: Record<string, string> = {
+  'maderabands.com': 'madera-bands',
+  'skinbybrownleeandco.com': 'skin-by-brownlee',
+  'cantonroast.com': 'canton-roast',
+  'sultansfinefabrics.com': 'sultans-fine-fabrics',
+  'premiumtrendsshop.store': 'premium-trends',
+  'willowbathandvanity.com': 'willow-bath',
+  'diyative.com': 'diyative',
+};
+
+const ID_ALIASES: Record<string, string> = {
+  proj_madera_bands: 'madera-bands',
+  maderabands: 'madera-bands',
+  proj_skin_by_brownlee: 'skin-by-brownlee',
+  'skin-brownlee': 'skin-by-brownlee',
+  proj_canton_roast: 'canton-roast',
+  proj_sultans_fabrics: 'sultans-fine-fabrics',
+  sultans: 'sultans-fine-fabrics',
+  proj_premium_trends: 'premium-trends',
+  proj_willow_bath: 'willow-bath',
+  proj_diyative: 'diyative',
 };
 
 export function getCaseStudyDetail(project: WorkProject): WorkCaseStudyDetail {
-  const existing = CASE_STUDY_PROFILES[project.id];
+  const normalizedDomain = (project.domainUrl || '')
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/\/.*$/, '')
+    .trim();
+
+  const resolvedKey =
+    (CASE_STUDY_PROFILES[project.id] && project.id) ||
+    ID_ALIASES[project.id] ||
+    DOMAIN_TO_PROFILE_ID[normalizedDomain];
+
+  const existing = resolvedKey ? CASE_STUDY_PROFILES[resolvedKey] : undefined;
   if (existing) return existing;
 
   return {

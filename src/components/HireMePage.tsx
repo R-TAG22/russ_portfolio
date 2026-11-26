@@ -40,6 +40,7 @@ const FOCUS_SCOPES = [
   'Bulk CSV & Catalog Audit',
   '4-VA Pod Scaling',
   'Product Retouching & Video',
+  'Social Media & Content Strategy',
 ];
 
 const CATALOG_TIERS = [
@@ -85,6 +86,8 @@ export const HireMePage: React.FC<HireMePageProps> = ({
       } else if (initialContext.note?.toLowerCase().includes('tiktok')) {
         setSelectedScopes(['TikTok Shop & FBT']);
         setEngagementModel('TikTok Shop Operations');
+      } else if (initialContext.service?.toLowerCase().includes('social')) {
+        setSelectedScopes(['Social Media & Content Strategy', 'Product Retouching & Video']);
       } else if (initialContext.service?.toLowerCase().includes('catalog')) {
         setSelectedScopes(['Shopify Plus & Matrices', 'Bulk CSV & Catalog Audit']);
       }

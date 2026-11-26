@@ -20,14 +20,16 @@ type ActiveTab = 'home' | 'about' | 'work' | 'work-detail' | 'blog' | 'hire' | '
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [activePolicyTab, setActivePolicyTab] = useState<PolicyTabId>('fairuse');
-  const [workProjectsCatalog, setWorkProjectsCatalog] = useState<WorkProject[]>(WORK_PROJECTS);
+  const [workProjectsCatalog, setWorkProjectsCatalog] = useState<WorkProject[]>(() =>
+    WORK_PROJECTS.filter((p) => !p.isHidden)
+  );
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [hireContext, setHireContext] = useState<HirePrefillContext | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isWorkOpen, setIsWorkOpen] = useState(false);
   const [isAdminMode, setIsAdminMode] = useState(false);
   const [hiddenPages, setHiddenPages] = useState<Record<string, boolean>>({});
-  const [isBlogHidden, setIsBlogHidden] = useState(false);
+  const [isBlogHidden, setIsBlogHidden] = useState(true);
 
   const loadVisibilityAndWork = useCallback(async () => {
     try {
@@ -89,9 +91,10 @@ export const App: React.FC = () => {
                       p.imageUrl ||
                       'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=85',
                     gallery: formattedGallery,
+                    isHidden: !!p.isHidden,
                   };
                 });
-                setWorkProjectsCatalog(mapped);
+                setWorkProjectsCatalog(mapped.filter((item) => !item.isHidden));
                 break;
               }
             }
@@ -281,7 +284,7 @@ export const App: React.FC = () => {
     WORK_PROJECTS[0];
 
   const isDesktopLockedViewportTab =
-    activeTab === 'home' || activeTab === 'about' || activeTab === 'policies';
+    activeTab === 'home' || activeTab === 'policies';
 
   return (
     <AuthProvider>
@@ -320,12 +323,10 @@ export const App: React.FC = () => {
         )}
 
         {activeTab === 'about' && !hiddenPages['about'] && (
-          <div className="flex-1 min-h-0 lg:overflow-y-auto flex flex-col">
-            <AboutPage
-              onOpenHire={() => handleOpenHire()}
-              onGoToWork={() => handleSelectTab('work')}
-            />
-          </div>
+          <AboutPage
+            onOpenHire={() => handleOpenHire()}
+            onGoToWork={() => handleSelectTab('work')}
+          />
         )}
 
         {activeTab === 'work' && !hiddenPages['work'] && (

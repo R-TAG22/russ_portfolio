@@ -17,7 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [customLogoUrl, setCustomLogoUrl] = useState<string>('');
   const [hiddenPages, setHiddenPages] = useState<Record<string, boolean>>({});
-  const [isBlogHidden, setIsBlogHidden] = useState(false);
+  const [isBlogHidden, setIsBlogHidden] = useState(true);
 
   useEffect(() => {
     const loadData = async () => {

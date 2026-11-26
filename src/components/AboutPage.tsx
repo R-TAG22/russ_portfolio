@@ -18,18 +18,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHire, onGoToWork }) 
   return (
     <div
       id="about-page"
-      className="w-full max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 flex-1 flex flex-col justify-center animate-fade-up font-inter text-[#1E3A5F]"
+      className="w-full max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 sm:pt-8 lg:pt-10 pb-8 sm:pb-12 flex-1 flex flex-col justify-center animate-fade-up font-inter text-[#1E3A5F]"
       style={{
         animationDuration: '0.5s',
         animationTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
       {/* 2-Column Balanced Viewport */}
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         
         {/* Left Column: Portrait Showcase with Random Shape Animation (5 Cols on Large Screen) */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center lg:sticky lg:top-8 min-w-0">
-          <div className="w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] lg:w-[400px] lg:h-[400px] xl:w-[470px] xl:h-[470px] max-w-full flex items-center justify-center">
+        <div className="lg:col-span-5 flex flex-col items-center justify-center lg:sticky lg:top-10 pt-2 pb-6 min-w-0">
+          <div className="w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] lg:w-[400px] lg:h-[400px] xl:w-[460px] xl:h-[460px] max-w-full flex items-center justify-center">
             <AboutPortrait
               className="w-full h-full"
               enableRandomShapeInteraction={true}

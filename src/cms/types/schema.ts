@@ -246,6 +246,7 @@ export interface WorkShowcaseProject {
   url?: string;
   caseStudyUrl?: string;
   actionLabel?: string;
+  isHidden?: boolean;
 }
 
 export interface WorkShowcaseContent {

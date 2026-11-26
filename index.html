@@ -3,6 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var isExt = function (str) {
+          return typeof str === 'string' && (str.indexOf('chrome-extension://') !== -1 || str.indexOf('moz-extension://') !== -1);
+        };
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (isExt(e.filename) || (e.error && isExt(e.error.stack))) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            var reason = e.reason;
+            if (reason && (isExt(reason.stack) || isExt(String(reason)))) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
     <title>Russell Taga-an - E-commerce Virtual Assistant & Specialist</title>
     <meta
       name="description"

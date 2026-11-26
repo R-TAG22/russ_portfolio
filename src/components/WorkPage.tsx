@@ -23,6 +23,14 @@ import {
 } from 'lucide-react';
 import { SERVICES } from '../data/portfolioData';
 import { contentService } from '../cms/services/ContentServiceFactory';
+import skinByBrownleeHero from '../assets/images/skin_by_brownlee_hero_1795626642930.jpg';
+import skinByBrownleeProof from '../assets/images/skin_by_brownlee_proof_1795626642310.jpg';
+import cantonRoastHero from '../assets/images/canton_roast_hero_1795626645781.jpg';
+import cantonRoastProof from '../assets/images/canton_roast_proof_1795626643810.jpg';
+import sultansFabricsHero from '../assets/images/sultans_fabrics_hero_1795626646866.jpg';
+import sultansFabricsProof from '../assets/images/sultans_fabrics_proof_1795626647719.jpg';
+import maderaBandsHero from '../assets/images/madera_bands_hero_1795713657721.jpg';
+import maderaBandsProof from '../assets/images/madera_bands_proof_1795713657478.jpg';
 
 interface WorkPageProps {
   onOpenHire: () => void;
@@ -41,7 +49,7 @@ export interface WorkProject {
   subtitle: string;
   domainUrl: string;
   url?: string;
-  category: 'wellness' | 'dtc' | 'catalog' | 'health' | 'apparel' | 'all';
+  category: 'social' | 'wellness' | 'dtc' | 'catalog' | 'apparel' | 'all';
   previewBadge: string;
   metrics: string;
   vitalsScore: string;
@@ -50,44 +58,135 @@ export interface WorkProject {
   tags: string[];
   imageUrl: string;
   gallery?: WorkImageItem[];
+  isHidden?: boolean;
 }
 
 export const WORK_PROJECTS: WorkProject[] = [
   {
-    id: 'gold-and-grove',
-    title: 'GOLD & GROVE',
-    subtitle: 'INTERNAL BLEMISH BLEND & SKIN-CLEARING BOTANICAL VITAMIN SUPPLEMENTS.',
-    domainUrl: 'goldandgrove.com',
-    url: 'https://goldandgrove.com/',
-    category: 'wellness',
-    previewBadge: 'SKIN NUTRITION & WELLNESS',
-    metrics: '+220% Subscription Retention',
-    vitalsScore: '99/100 Core Vitals',
+    id: 'madera-bands',
+    title: 'MADERA BANDS',
+    subtitle: 'SOCIAL MEDIA MANAGER ASSISTANT — CONTENT CREATION, EDITORIAL PLANNING & BRAND STRATEGY.',
+    domainUrl: 'maderabands.com',
+    url: 'https://maderabands.com/',
+    category: 'social',
+    previewBadge: 'SOCIAL MEDIA & CONTENT STRATEGY',
+    metrics: 'Content · Planning · Strategy',
+    vitalsScore: 'Multi-Platform Growth',
     description:
-      'Re-engineered high-converting supplement subscription funnel with ingredient grounding and sub-600ms mobile PDPs.',
+      'Served as Social Media Manager Assistant driving content creation, monthly editorial calendars, short-form Reels/TikTok planning, and campaign strategy for handcrafted wood & meteorite wedding bands.',
     highlights: [
-      'Engineered custom Recharge recurring delivery portal with 1-click swap, delay, and bundle logic',
-      'Built transparent nutritional fact drawers with verified clinical ingredient citations',
-      'Reduced mobile checkout bounce rate by 34% through sticky slide-out cart drawer',
+      'Created engaging visual content, Reels/TikTok concepts, and storytelling carousels showcasing wood, meteorite, and tungsten wedding bands',
+      'Planned and maintained structured monthly content calendars aligned with seasonal wedding peaks, product launches, and promotions',
+      'Assisted with social media growth strategy, trend research, copywriting, audience engagement, and content performance tracking',
     ],
-    tags: ['Shopify Plus', 'Recharge API', 'Tailwind CSS', '+1'],
-    imageUrl:
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1400&q=85',
+    tags: ['Social Media Strategy', 'Content Creation', 'Content Planning', 'Reels & TikTok'],
+    imageUrl: maderaBandsHero,
     gallery: [
       {
-        url: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Blemish Blend Serum & Botanical Vitamin Supplement Funnel',
-        tag: 'Storefront Hero',
+        url: maderaBandsHero,
+        caption: 'Madera Bands Handcrafted Walnut Wood & Meteorite Inlay Wedding Bands Visual Showcase',
+        tag: 'Brand Content Showcase',
       },
       {
-        url: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Clinical Ingredient Grounding & Nutritional Disclosure PDP',
-        tag: 'Product Detail',
+        url: maderaBandsProof,
+        caption: 'Editorial Flat-Lay Campaign Direction & Couples Ring Box Social Storytelling',
+        tag: 'Campaign Direction',
+      },
+    ],
+  },
+  {
+    id: 'skin-by-brownlee',
+    title: 'SKIN BY BROWNLEE & CO.',
+    subtitle: 'CLINICAL ACNE-CLEARING SKINCARE STOREFRONT OPTIMIZATION & LISTING GOVERNANCE.',
+    domainUrl: 'skinbybrownleeandco.com',
+    url: 'https://skinbybrownleeandco.com/',
+    category: 'wellness',
+    previewBadge: 'CLINICAL SKINCARE DTC',
+    metrics: '+40% Launch Velocity',
+    vitalsScore: '99/100 Core Vitals',
+    description:
+      'Structured custom Shopify page templates, clinical product listing governance, bundle inventory sync, and compliant mobile checkout flows.',
+    highlights: [
+      'Built standardized Shopify product & regimen page templates accelerating SKU launches by 40%',
+      'Enforced clinical ingredient disclosure governance, clean SEO metadata, and collection filtering',
+      'Synchronized skincare kit & single-bottle inventory feeds to prevent oversells during promos',
+    ],
+    tags: ['Shopify', 'Listing Compliance', 'Custom Templates', 'Inventory Sync'],
+    imageUrl: skinByBrownleeHero,
+    gallery: [
+      {
+        url: skinByBrownleeHero,
+        caption: 'Skin by Brownlee & Co. Clinical Skincare Collection & Storefront Showcase',
+        tag: 'Storefront Proof',
       },
       {
-        url: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Automated Recharge Recurring Order Management Portal',
-        tag: 'Subscription Flow',
+        url: skinByBrownleeProof,
+        caption: '4-Step Acne-Clearing Regimen Kit Merchandising & Bundle Inventory Structure',
+        tag: 'Regimen Kit Proof',
+      },
+    ],
+  },
+  {
+    id: 'canton-roast',
+    title: 'CANTON ROAST',
+    subtitle: 'AUTHENTIC CANTONESE ROAST MEATS, ONLINE ORDERING UX & CATERING MENU OPERATIONS.',
+    domainUrl: 'cantonroast.com',
+    url: 'https://cantonroast.com/',
+    category: 'dtc',
+    previewBadge: 'CULINARY & ONLINE ORDERING',
+    metrics: '+165% Online Order Flow',
+    vitalsScore: '98/100 Mobile Speed',
+    description:
+      'Structured high-converting online ordering menus, portion & cut modifiers, family feast bundles, and catering pickup workflows.',
+    highlights: [
+      'Normalized roast duck, char siu, and crispy pork belly menu modifiers (whole, half, pound cuts & sides)',
+      'Streamlined mobile-first platter browsing and sub-30-second self-serve online reordering',
+      'Organized family feast bundles and catering pickup lead-time logic reducing manual phone inquiries',
+    ],
+    tags: ['Online Ordering', 'Menu Architecture', 'Mobile UX', 'Catering Ops'],
+    imageUrl: cantonRoastHero,
+    gallery: [
+      {
+        url: cantonRoastHero,
+        caption: 'Canton Roast Signature Roast Duck & Glazed Char Siu Digital Menu Showcase',
+        tag: 'Storefront Proof',
+      },
+      {
+        url: cantonRoastProof,
+        caption: 'Family Feast Platter Bundles & Catering Tray Ordering Matrix',
+        tag: 'Catering Menu Proof',
+      },
+    ],
+  },
+  {
+    id: 'sultans-fine-fabrics',
+    title: "SULTAN'S FINE FABRICS",
+    subtitle: '3,000+ SKU LUXURY TEXTILE CATALOG AUDIT, BULK CSV CLEANUP & SWATCH TAXONOMY.',
+    domainUrl: 'sultansfinefabrics.com',
+    url: 'https://www.sultansfinefabrics.com/',
+    category: 'catalog',
+    previewBadge: 'LUXURY TEXTILES & CATALOG AUDIT',
+    metrics: '3,000+ SKUs Audited',
+    vitalsScore: '99/100 Catalog Parity',
+    description:
+      'Executed complete 3,000+ variant inventory audit, SKU rationalization, attribute mapping, and bulk CSV flat-file ingestion pipelines.',
+    highlights: [
+      'Audited and rationalized 3,000+ upholstery and drapery textile variants eliminating duplicate SKUs',
+      'Mapped fiber composition, weave, colorway, and yardage/swatch metafields for instant filtering',
+      'Built pre-validated bulk CSV flat-file ingestion pipelines eliminating seasonal catalog import deadlocks',
+    ],
+    tags: ['Shopify Plus', 'CSV Flat-Files', '3,000+ SKU Audit', 'Variant Taxonomy'],
+    imageUrl: sultansFabricsHero,
+    gallery: [
+      {
+        url: sultansFabricsHero,
+        caption: "Sultan's Fine Fabrics Luxury Upholstery Velvet, Jacquard & Linen Collection",
+        tag: 'Storefront Proof',
+      },
+      {
+        url: sultansFabricsProof,
+        caption: '3,000+ SKU Color-Indexed Swatch Taxonomy & Multi-Variant Attribute Matrix',
+        tag: 'Catalog Audit Proof',
       },
     ],
   },
@@ -123,123 +222,7 @@ export const WORK_PROJECTS: WorkProject[] = [
         tag: 'Backend Sync',
       },
     ],
-  },
-  {
-    id: 'rosemira-organics',
-    title: 'ROSEMIRA ORGANICS',
-    subtitle: 'HANDCRAFTED CERTIFIED ORGANIC & VEGAN SKINCARE RITUALS FOR SENSITIVE SKIN.',
-    domainUrl: 'rosemira.com',
-    url: 'https://rosemira.com/',
-    category: 'wellness',
-    previewBadge: 'DOCTOR-FORMULATED APOTHECARY',
-    metrics: '+64% Average Order Value',
-    vitalsScore: '100/100 Best Practices',
-    description:
-      'Crafted a serene, tactile botanical digital apothecary with skin regimen builders and organic certification seals.',
-    highlights: [
-      'Interactive holistic routine builder guiding customers to customized multi-step regimens',
-      'Custom formulation transparency badges (USDA Organic, Leaping Bunny Cruelty-Free)',
-      'Elevated average order value through dynamic gift-with-purchase progress tiers',
-    ],
-    tags: ['Shopify Storefront', 'TypeScript', 'Tailwind', '+1'],
-    imageUrl:
-      'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1400&q=85',
-    gallery: [
-      {
-        url: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Tactile Botanical Apothecary & Regimen Consultation UI',
-        tag: 'Apothecary UI',
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Organic Formulation Verification & Regimen Builder',
-        tag: 'Quiz Funnel',
-      },
-    ],
-  },
-  {
-    id: 'haoma-earth',
-    title: 'HAOMA EARTH',
-    subtitle: 'PLANT-BASED SPIRITUS VITAE™ SKINCARE HONORING THE WISDOM OF AGING.',
-    domainUrl: 'haomaearth.com',
-    url: 'https://haomaearth.com/',
-    category: 'wellness',
-    previewBadge: 'HOLISTIC LUXURY BOTANICALS',
-    metrics: '+180% Conversion Rate',
-    vitalsScore: '99/100 Vitals',
-    description:
-      'Transformed an editorial beauty sanctuary with smooth fluid layout animations, botanical hero showcases, and luxury minimalist aesthetic.',
-    highlights: [
-      'Editorial luxury visual pacing paired with frictionless headless checkout flows',
-      'Subtle micro-animations and immersive full-bleed botanical ingredient storytelling',
-      'Custom wholesale B2B portal integration for high-end spa and boutique stockists',
-    ],
-    tags: ['Headless Shopify', 'Motion', 'Tailwind CSS', '+1'],
-    imageUrl:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=85',
-    gallery: [
-      {
-        url: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Editorial Luxury Botanical Experience & Fluid Layouts',
-        tag: 'Brand Space',
-      },
-    ],
-  },
-  {
-    id: 'juice-beauty',
-    title: 'JUICE BEAUTY',
-    subtitle: 'PIONEERING ORGANIC ANTIOXIDANT-RICH SKINCARE & CLEAN MAKEUP POWERHOUSE.',
-    domainUrl: 'juicebeauty.com',
-    url: 'https://juicebeauty.com/',
-    category: 'wellness',
-    previewBadge: 'ORGANIC CLINICAL SKINCARE',
-    metrics: '+310% Page Speed Lift',
-    vitalsScore: '98/100 Mobile Vitals',
-    description:
-      'Rebuilt heavy legacy enterprise storefront into a high-octane modern platform with clinical before/after sliders and shade finders.',
-    highlights: [
-      'Architected modular component library decoupling bloated legacy enterprise plugins',
-      'Interactive clinical proof before-and-after image comparison sliders on key hero PDPs',
-      'Intelligent clean makeup foundation shade-matching finder tool with 94% quiz completion',
-    ],
-    tags: ['Enterprise Commerce', 'Hydrogen', 'GraphQL', '+1'],
-    imageUrl:
-      'https://images.unsplash.com/photo-1556228722-d0b7194f4c80?auto=format&fit=crop&w=1400&q=85',
-    gallery: [
-      {
-        url: 'https://images.unsplash.com/photo-1556228722-d0b7194f4c80?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Clinical Antioxidant Skincare & Fast Mobile Product Catalog',
-        tag: 'Mobile PDP',
-      },
-    ],
-  },
-  {
-    id: 'doctors-select',
-    title: "DOCTOR'S SELECT",
-    subtitle: 'USA-ENGINEERED MEDICAL GRADE COMPRESSION SOCKS & DIABETIC FOOT SUPPORT.',
-    domainUrl: 'doctorselect.us',
-    url: 'https://doctorselect.us/',
-    category: 'health',
-    previewBadge: 'MEDICAL & COMPRESSION WELLNESS',
-    metrics: '+142% Multi-Pack Volume',
-    vitalsScore: '100/100 Accessibility',
-    description:
-      'Engineered an accessible, high-contrast sizing calculator with automated multi-pack quantity bundle tiers.',
-    highlights: [
-      'WCAG AAA compliant high-contrast color palette and senior-friendly font scaling',
-      'Interactive calf & shoe size calculator eliminating sizing return inquiries by 48%',
-      'Automated 3-pack, 6-pack, and 12-pack quantity bundle tiers with dynamic volume discounts',
-    ],
-    tags: ['React', 'Accessible UI', 'Shopify Storefront', '+1'],
-    imageUrl:
-      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=85',
-    gallery: [
-      {
-        url: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Medical Compression Footwear & High-Contrast Sizing Calculator',
-        tag: 'Sizing Tool',
-      },
-    ],
+    isHidden: true,
   },
   {
     id: 'willow-bath',
@@ -311,62 +294,7 @@ export const WORK_PROJECTS: WorkProject[] = [
         tag: 'TikTok Media',
       },
     ],
-  },
-  {
-    id: 'naturezway',
-    title: 'NATUREZWAY',
-    subtitle: 'SUSTAINABLE BAMBOO CLEANING & ZERO-PLASTIC REFILL SYSTEMS.',
-    domainUrl: 'naturezway.com',
-    url: 'https://naturezway.com/',
-    category: 'dtc',
-    previewBadge: 'ECO-FRIENDLY HOME GOODS',
-    metrics: '+88% Reorder Rate',
-    vitalsScore: '99/100 Core Vitals',
-    description:
-      'Optimized multi-pack subscription bundling and eco-impact calculator reducing bounce rate on high-volume SKU landing pages.',
-    highlights: [
-      'Custom eco-savings dashboard calculating plastic bottles saved per recurring order',
-      'Dynamic subscription bundle builder with flexible delivery cadence preferences',
-      'Optimized product landing pages driving 22% conversion lift on paid search traffic',
-    ],
-    tags: ['Shopify Plus', 'Recharge', 'Subscription Logic', '+1'],
-    imageUrl:
-      'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1400&q=85',
-    gallery: [
-      {
-        url: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Eco-Friendly Bamboo Paper & Cleaning Supply Refills',
-        tag: 'DTC Refills',
-      },
-    ],
-  },
-  {
-    id: 'coalition-la',
-    title: 'COALITION LA',
-    subtitle: 'TREND-FORWARD CRUELTY-FREE OUTERWEAR & CONTEMPORARY READY-TO-WEAR.',
-    domainUrl: 'coalitionla.com',
-    url: 'https://coalitionla.com/',
-    category: 'apparel',
-    previewBadge: 'VEGAN LEATHER APPAREL',
-    metrics: '+175% Catalog Velocity',
-    vitalsScore: '98/100 Lighthouse',
-    description:
-      'Architected fast-fashion matrix catalogs, real-time pre-order inventory logic, and high-res garment swatch selectors.',
-    highlights: [
-      'Configured nested colorway swatches and multi-angle product photography zooming',
-      'Automated inventory restock notification flows in Klaviyo capturing high pre-order demand',
-      'Bulk flat-file management for seasonal line releases across hundreds of style SKUs',
-    ],
-    tags: ['Shopify Plus', 'Variant Matrices', 'Klaviyo', '+1'],
-    imageUrl:
-      'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85',
-    gallery: [
-      {
-        url: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=90',
-        caption: 'Contemporary Outerwear Matrix & Colorway Swatch Hierarchy',
-        tag: 'Apparel Matrix',
-      },
-    ],
+    isHidden: true,
   },
 ];
 
@@ -675,6 +603,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onOpenHire, onSelectProject 
                         p.imageUrl ||
                         'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=85',
                       gallery: formattedGallery,
+                      isHidden: !!p.isHidden,
                     };
                   });
                   setProjectsList(mapped);
@@ -724,16 +653,17 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onOpenHire, onSelectProject 
     return () => window.removeEventListener('click', handleClickOutside);
   }, []);
 
+  const visibleProjects = projectsList.filter((proj) => !proj.isHidden);
+
   const filterOptions = [
-    { id: 'all', label: `All Projects (${projectsList.length})` },
-    { id: 'wellness', label: 'Skin Nutrition & Wellness' },
-    { id: 'dtc', label: 'Curated Trends & DTC' },
+    { id: 'all', label: `All Projects (${visibleProjects.length})` },
+    { id: 'social', label: 'Social Media & Content Strategy' },
+    { id: 'wellness', label: 'Clinical Skincare & Wellness' },
+    { id: 'dtc', label: 'Culinary & Online Ordering' },
     { id: 'catalog', label: 'Luxury Catalog Architecture' },
-    { id: 'health', label: 'Medical & Compression Health' },
-    { id: 'apparel', label: 'Contemporary Apparel' },
   ];
 
-  const filteredProjects = projectsList.filter((proj) => {
+  const filteredProjects = visibleProjects.filter((proj) => {
     if (activeFilter === 'all') return true;
     return (
       proj.category === activeFilter ||
@@ -769,7 +699,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onOpenHire, onSelectProject 
                 : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
             }`}
           >
-            All Projects ({projectsList.length})
+            All Projects ({visibleProjects.length})
           </button>
 
           {/* Filter Dropdown */}
@@ -832,7 +762,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onOpenHire, onSelectProject 
               project={project}
               onOpenCaseStudy={(p) => {
                 if (onSelectProject) {
-                  onSelectProject(p, projectsList);
+                  onSelectProject(p, visibleProjects);
                 } else {
                   setActiveCaseStudy(p);
                 }

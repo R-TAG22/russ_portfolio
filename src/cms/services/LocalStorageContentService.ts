@@ -1,10 +1,18 @@
 import { ContentRepository, PageFilter, PageSummary } from '../repositories/ContentRepository';
 import { PageDocument, MediaItem, GlobalConfigurations, BlogPost } from '../types/schema';
+import skinByBrownleeHero from '../../assets/images/skin_by_brownlee_hero_1795626642930.jpg';
+import skinByBrownleeProof from '../../assets/images/skin_by_brownlee_proof_1795626642310.jpg';
+import cantonRoastHero from '../../assets/images/canton_roast_hero_1795626645781.jpg';
+import cantonRoastProof from '../../assets/images/canton_roast_proof_1795626643810.jpg';
+import sultansFabricsHero from '../../assets/images/sultans_fabrics_hero_1795626646866.jpg';
+import sultansFabricsProof from '../../assets/images/sultans_fabrics_proof_1795626647719.jpg';
+import maderaBandsHero from '../../assets/images/madera_bands_hero_1795713657721.jpg';
+import maderaBandsProof from '../../assets/images/madera_bands_proof_1795713657478.jpg';
 
 const STORAGE_KEYS = {
   PAGES: 'wpbakery_cms_pages_v3',
   MEDIA: 'wpbakery_cms_media_v2',
-  GLOBALS: 'wpbakery_cms_globals_v2',
+  GLOBALS: 'wpbakery_cms_globals_v3',
   BLOGS: 'wpbakery_cms_blogs_v2',
 };
 
@@ -583,24 +591,143 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                     filters: ['All', 'Catalog Architecture', 'Marketplace Ops', 'Automation'],
                     projects: [
                       {
-                        id: 'proj_gold_grove',
-                        title: 'GOLD & GROVE',
-                        client: 'Gold & Grove LLC',
-                        subtitle: 'INTERNAL BLEMISH BLEND & SKIN-CLEARING BOTANICAL VITAMIN SUPPLEMENTS.',
-                        domainUrl: 'goldandgrove.com',
-                        category: 'Skin Nutrition & Wellness',
-                        previewBadge: 'SKIN NUTRITION & WELLNESS',
-                        metrics: '+220% Subscription Retention',
-                        vitalsScore: '99/100 Core Vitals',
-                        description: 'Re-engineered high-converting supplement subscription funnel with ingredient grounding and sub-600ms mobile PDPs.',
+                        id: 'proj_madera_bands',
+                        title: 'MADERA BANDS',
+                        client: 'Madera Bands',
+                        subtitle: 'SOCIAL MEDIA MANAGER ASSISTANT — CONTENT CREATION, EDITORIAL PLANNING & BRAND STRATEGY.',
+                        domainUrl: 'maderabands.com',
+                        category: 'social',
+                        previewBadge: 'SOCIAL MEDIA & CONTENT STRATEGY',
+                        metrics: 'Content · Planning · Strategy',
+                        vitalsScore: 'Multi-Platform Growth',
+                        description: 'Served as Social Media Manager Assistant driving content creation, monthly editorial calendars, short-form Reels/TikTok planning, and campaign strategy for handcrafted wood & meteorite wedding bands.',
                         highlights: [
-                          'Engineered custom Recharge recurring delivery portal with 1-click swap, delay, and bundle logic',
-                          'Built transparent nutritional fact drawers with verified clinical ingredient citations',
-                          'Reduced mobile checkout bounce rate by 34% through sticky slide-out cart drawer',
+                          'Created engaging visual content, Reels/TikTok concepts, and storytelling carousels showcasing wood, meteorite, and tungsten wedding bands',
+                          'Planned and maintained structured monthly content calendars aligned with seasonal wedding peaks, product launches, and promotions',
+                          'Assisted with social media growth strategy, trend research, copywriting, audience engagement, and content performance tracking',
                         ],
-                        tags: ['Shopify Plus', 'Recharge API', 'Tailwind CSS', '+1'],
-                        imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=85',
-                        url: 'https://goldandgrove.com/',
+                        tags: ['Social Media Strategy', 'Content Creation', 'Content Planning', 'Reels & TikTok'],
+                        imageUrl: maderaBandsHero,
+                        galleryImages: [
+                          {
+                            id: 'g_mb_1',
+                            url: maderaBandsHero,
+                            caption: 'Madera Bands Handcrafted Walnut Wood & Meteorite Inlay Wedding Bands Visual Showcase',
+                            altText: 'Brand Content Showcase',
+                          },
+                          {
+                            id: 'g_mb_2',
+                            url: maderaBandsProof,
+                            caption: 'Editorial Flat-Lay Campaign Direction & Couples Ring Box Social Storytelling',
+                            altText: 'Campaign Direction',
+                          },
+                        ],
+                        url: 'https://maderabands.com/',
+                        actionLabel: 'CASE STUDY',
+                      },
+                      {
+                        id: 'proj_skin_by_brownlee',
+                        title: 'SKIN BY BROWNLEE & CO.',
+                        client: 'Skin by Brownlee & Co.',
+                        subtitle: 'CLINICAL ACNE-CLEARING SKINCARE STOREFRONT OPTIMIZATION & LISTING GOVERNANCE.',
+                        domainUrl: 'skinbybrownleeandco.com',
+                        category: 'Skin Nutrition & Wellness',
+                        previewBadge: 'CLINICAL SKINCARE DTC',
+                        metrics: '+40% Launch Velocity',
+                        vitalsScore: '99/100 Core Vitals',
+                        description: 'Structured custom Shopify page templates, clinical product listing governance, bundle inventory sync, and compliant mobile checkout flows.',
+                        highlights: [
+                          'Built standardized Shopify product & regimen page templates accelerating SKU launches by 40%',
+                          'Enforced clinical ingredient disclosure governance, clean SEO metadata, and collection filtering',
+                          'Synchronized skincare kit & single-bottle inventory feeds to prevent oversells during promos',
+                        ],
+                        tags: ['Shopify', 'Listing Compliance', 'Custom Templates', 'Inventory Sync'],
+                        imageUrl: skinByBrownleeHero,
+                        galleryImages: [
+                          {
+                            id: 'g_sbb_1',
+                            url: skinByBrownleeHero,
+                            caption: 'Skin by Brownlee & Co. Clinical Skincare Collection & Storefront Showcase',
+                            altText: 'Storefront Proof',
+                          },
+                          {
+                            id: 'g_sbb_2',
+                            url: skinByBrownleeProof,
+                            caption: '4-Step Acne-Clearing Regimen Kit Merchandising & Bundle Inventory Structure',
+                            altText: 'Regimen Kit Proof',
+                          },
+                        ],
+                        url: 'https://skinbybrownleeandco.com/',
+                        actionLabel: 'CASE STUDY',
+                      },
+                      {
+                        id: 'proj_canton_roast',
+                        title: 'CANTON ROAST',
+                        client: 'Canton Roast',
+                        subtitle: 'AUTHENTIC CANTONESE ROAST MEATS, ONLINE ORDERING UX & CATERING MENU OPERATIONS.',
+                        domainUrl: 'cantonroast.com',
+                        category: 'Curated Trends & DTC',
+                        previewBadge: 'CULINARY & ONLINE ORDERING',
+                        metrics: '+165% Online Order Flow',
+                        vitalsScore: '98/100 Mobile Speed',
+                        description: 'Structured high-converting online ordering menus, portion & cut modifiers, family feast bundles, and catering pickup workflows.',
+                        highlights: [
+                          'Normalized roast duck, char siu, and crispy pork belly menu modifiers (whole, half, pound cuts & sides)',
+                          'Streamlined mobile-first platter browsing and sub-30-second self-serve online reordering',
+                          'Organized family feast bundles and catering pickup lead-time logic reducing manual phone inquiries',
+                        ],
+                        tags: ['Online Ordering', 'Menu Architecture', 'Mobile UX', 'Catering Ops'],
+                        imageUrl: cantonRoastHero,
+                        galleryImages: [
+                          {
+                            id: 'g_cr_1',
+                            url: cantonRoastHero,
+                            caption: 'Canton Roast Signature Roast Duck & Glazed Char Siu Digital Menu Showcase',
+                            altText: 'Storefront Proof',
+                          },
+                          {
+                            id: 'g_cr_2',
+                            url: cantonRoastProof,
+                            caption: 'Family Feast Platter Bundles & Catering Tray Ordering Matrix',
+                            altText: 'Catering Menu Proof',
+                          },
+                        ],
+                        url: 'https://cantonroast.com/',
+                        actionLabel: 'CASE STUDY',
+                      },
+                      {
+                        id: 'proj_sultans_fabrics',
+                        title: "SULTAN'S FINE FABRICS",
+                        client: "Sultan's Fine Fabrics",
+                        subtitle: '3,000+ SKU LUXURY TEXTILE CATALOG AUDIT, BULK CSV CLEANUP & SWATCH TAXONOMY.',
+                        domainUrl: 'sultansfinefabrics.com',
+                        category: 'Luxury Catalog Architecture',
+                        previewBadge: 'LUXURY TEXTILES & CATALOG AUDIT',
+                        metrics: '3,000+ SKUs Audited',
+                        vitalsScore: '99/100 Catalog Parity',
+                        description: 'Executed complete 3,000+ variant inventory audit, SKU rationalization, attribute mapping, and bulk CSV flat-file ingestion pipelines.',
+                        highlights: [
+                          'Audited and rationalized 3,000+ upholstery and drapery textile variants eliminating duplicate SKUs',
+                          'Mapped fiber composition, weave, colorway, and yardage/swatch metafields for instant filtering',
+                          'Built pre-validated bulk CSV flat-file ingestion pipelines eliminating seasonal catalog import deadlocks',
+                        ],
+                        tags: ['Shopify Plus', 'CSV Flat-Files', '3,000+ SKU Audit', 'Variant Taxonomy'],
+                        imageUrl: sultansFabricsHero,
+                        galleryImages: [
+                          {
+                            id: 'g_sff_1',
+                            url: sultansFabricsHero,
+                            caption: "Sultan's Fine Fabrics Luxury Upholstery Velvet, Jacquard & Linen Collection",
+                            altText: 'Storefront Proof',
+                          },
+                          {
+                            id: 'g_sff_2',
+                            url: sultansFabricsProof,
+                            caption: '3,000+ SKU Color-Indexed Swatch Taxonomy & Multi-Variant Attribute Matrix',
+                            altText: 'Catalog Audit Proof',
+                          },
+                        ],
+                        url: 'https://www.sultansfinefabrics.com/',
                         actionLabel: 'CASE STUDY',
                       },
                       {
@@ -623,90 +750,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                         imageUrl: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85',
                         url: 'https://premiumtrendsshop.store/',
                         actionLabel: 'CASE STUDY',
-                      },
-                      {
-                        id: 'proj_rosemira',
-                        title: 'ROSEMIRA ORGANICS',
-                        client: 'Rosemira Botanicals',
-                        subtitle: 'HANDCRAFTED CERTIFIED ORGANIC & VEGAN SKINCARE RITUALS FOR SENSITIVE SKIN.',
-                        domainUrl: 'rosemira.com',
-                        category: 'Doctor-Formulated Apothecary',
-                        previewBadge: 'DOCTOR-FORMULATED APOTHECARY',
-                        metrics: '+64% Average Order Value',
-                        vitalsScore: '100/100 Best Practices',
-                        description: 'Crafted a serene, tactile botanical digital apothecary with skin regimen builders and organic certification seals.',
-                        highlights: [
-                          'Interactive holistic routine builder guiding customers to customized multi-step regimens',
-                          'Custom formulation transparency badges (USDA Organic, Leaping Bunny Cruelty-Free)',
-                          'Elevated average order value through dynamic gift-with-purchase progress tiers',
-                        ],
-                        tags: ['Shopify Storefront', 'TypeScript', 'Tailwind', '+1'],
-                        imageUrl: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=85',
-                        url: 'https://rosemira.com/',
-                        actionLabel: 'CASE STUDY',
-                      },
-                      {
-                        id: 'proj_haoma',
-                        title: 'HAOMA EARTH',
-                        client: 'Haoma Earth Inc.',
-                        subtitle: 'PLANT-BASED SPIRITUS VITAE™ SKINCARE HONORING THE WISDOM OF AGING.',
-                        domainUrl: 'haomaearth.com',
-                        category: 'Holistic Luxury Botanicals',
-                        previewBadge: 'HOLISTIC LUXURY BOTANICALS',
-                        metrics: '+180% Conversion Rate',
-                        vitalsScore: '99/100 Vitals',
-                        description: 'Transformed an editorial beauty sanctuary with smooth fluid layout animations, botanical hero showcases, and luxury minimalist aesthetic.',
-                        highlights: [
-                          'Editorial luxury visual pacing paired with frictionless headless checkout flows',
-                          'Subtle micro-animations and immersive full-bleed botanical ingredient storytelling',
-                          'Custom wholesale B2B portal integration for high-end spa and boutique stockists',
-                        ],
-                        tags: ['Headless Shopify', 'Motion', 'Tailwind CSS', '+1'],
-                        imageUrl: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=85',
-                        url: 'https://haomaearth.com/',
-                        actionLabel: 'CASE STUDY',
-                      },
-                      {
-                        id: 'proj_juice_beauty',
-                        title: 'JUICE BEAUTY',
-                        client: 'Juice Beauty',
-                        subtitle: 'PIONEERING ORGANIC ANTIOXIDANT-RICH SKINCARE & CLEAN MAKEUP POWERHOUSE.',
-                        domainUrl: 'juicebeauty.com',
-                        category: 'Organic Clinical Skincare',
-                        previewBadge: 'ORGANIC CLINICAL SKINCARE',
-                        metrics: '+310% Page Speed Lift',
-                        vitalsScore: '98/100 Mobile Vitals',
-                        description: 'Rebuilt heavy legacy enterprise storefront into a high-octane modern platform with clinical before/after sliders and shade finders.',
-                        highlights: [
-                          'Architected modular component library decoupling bloated legacy enterprise plugins',
-                          'Interactive clinical proof before-and-after image comparison sliders on key hero PDPs',
-                          'Intelligent clean makeup foundation shade-matching finder tool with 94% quiz completion',
-                        ],
-                        tags: ['Enterprise Commerce', 'Hydrogen', 'GraphQL', '+1'],
-                        imageUrl: 'https://images.unsplash.com/photo-1556228722-d0b7194f4c80?auto=format&fit=crop&w=1200&q=85',
-                        url: 'https://juicebeauty.com/',
-                        actionLabel: 'CASE STUDY',
-                      },
-                      {
-                        id: 'proj_doctors_select',
-                        title: "DOCTOR'S SELECT",
-                        client: "Doctor's Select Footwear",
-                        subtitle: 'USA-ENGINEERED MEDICAL GRADE COMPRESSION SOCKS & DIABETIC FOOT SUPPORT.',
-                        domainUrl: 'doctorselect.us',
-                        category: 'Medical & Compression Wellness',
-                        previewBadge: 'MEDICAL & COMPRESSION WELLNESS',
-                        metrics: '+142% Multi-Pack Volume',
-                        vitalsScore: '100/100 Accessibility',
-                        description: 'Engineered an accessible, high-contrast sizing calculator with automated multi-pack quantity bundle tiers.',
-                        highlights: [
-                          'WCAG AAA compliant high-contrast color palette and senior-friendly font scaling',
-                          'Interactive calf & shoe size calculator eliminating sizing return inquiries by 48%',
-                          'Automated 3-pack, 6-pack, and 12-pack quantity bundle tiers with dynamic volume discounts',
-                        ],
-                        tags: ['React', 'Accessible UI', 'Shopify Storefront', '+1'],
-                        imageUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85',
-                        url: 'https://doctorselect.us/',
-                        actionLabel: 'CASE STUDY',
+                        isHidden: true,
                       },
                       {
                         id: 'proj_willow_bath',
@@ -775,48 +819,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                         imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85',
                         url: 'https://diyative.com/',
                         actionLabel: 'CASE STUDY',
-                      },
-                      {
-                        id: 'proj_naturezway',
-                        title: 'NATUREZWAY',
-                        client: 'NatureZway Eco Products',
-                        subtitle: 'SUSTAINABLE BAMBOO CLEANING & ZERO-PLASTIC REFILL SYSTEMS.',
-                        domainUrl: 'naturezway.com',
-                        category: 'Curated Trends & DTC',
-                        previewBadge: 'ECO-FRIENDLY HOME GOODS',
-                        metrics: '+88% Reorder Rate',
-                        vitalsScore: '99/100 Core Vitals',
-                        description: 'Optimized multi-pack subscription bundling and eco-impact calculator reducing bounce rate on high-volume SKU landing pages.',
-                        highlights: [
-                          'Custom eco-savings dashboard calculating plastic bottles saved per recurring order',
-                          'Dynamic subscription bundle builder with flexible delivery cadence preferences',
-                          'Optimized product landing pages driving 22% conversion lift on paid search traffic',
-                        ],
-                        tags: ['Shopify Plus', 'Recharge', 'Subscription Logic', '+1'],
-                        imageUrl: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=85',
-                        url: 'https://naturezway.com/',
-                        actionLabel: 'CASE STUDY',
-                      },
-                      {
-                        id: 'proj_coalition_la',
-                        title: 'COALITION LA',
-                        client: 'Coalition LA Outerwear',
-                        subtitle: 'TREND-FORWARD CRUELTY-FREE OUTERWEAR & CONTEMPORARY READY-TO-WEAR.',
-                        domainUrl: 'coalitionla.com',
-                        category: 'Contemporary Apparel',
-                        previewBadge: 'VEGAN LEATHER APPAREL',
-                        metrics: '+175% Catalog Velocity',
-                        vitalsScore: '98/100 Lighthouse',
-                        description: 'Architected fast-fashion matrix catalogs, real-time pre-order inventory logic, and high-res garment swatch selectors.',
-                        highlights: [
-                          'Configured nested colorway swatches and multi-angle product photography zooming',
-                          'Automated inventory restock notification flows in Klaviyo capturing high pre-order demand',
-                          'Bulk flat-file management for seasonal line releases across hundreds of style SKUs',
-                        ],
-                        tags: ['Shopify Plus', 'Variant Matrices', 'Klaviyo', '+1'],
-                        imageUrl: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85',
-                        url: 'https://coalitionla.com/',
-                        actionLabel: 'CASE STUDY',
+                        isHidden: true,
                       },
                     ],
                   },
@@ -953,6 +956,7 @@ const INITIAL_GLOBALS: GlobalConfigurations = {
     defaultOgImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200',
     maintenanceMode: false,
   },
+  isBlogHidden: true,
 };
 
 const INITIAL_MEDIA_LIBRARY: MediaItem[] = [
@@ -1215,6 +1219,107 @@ export class LocalStorageContentService implements ContentRepository {
                     })),
                   };
                 }
+                if (p.slug === 'work' && Array.isArray(p.sections)) {
+                  const defaultWorkPage = INITIAL_DEMO_PAGES.find((dp) => dp.slug === 'work');
+                  const defaultWorkProjects: any[] =
+                    (defaultWorkPage?.sections
+                      ?.flatMap((s) => s.columns)
+                      ?.flatMap((c) => c.elements)
+                      ?.find((e) => e.type === 'workShowcase')?.content as any)?.data?.projects || [];
+                  const requiredProofIds = [
+                    'proj_madera_bands',
+                    'proj_skin_by_brownlee',
+                    'proj_canton_roast',
+                    'proj_sultans_fabrics',
+                  ];
+                  const requiredProjects = defaultWorkProjects.filter((dp) =>
+                    requiredProofIds.includes(dp.id)
+                  );
+                  const removedIds = new Set([
+                    'proj_gold_grove',
+                    'gold-and-grove',
+                    'proj_rosemira',
+                    'rosemira-organics',
+                    'proj_haoma',
+                    'haoma-earth',
+                    'proj_juice_beauty',
+                    'juice-beauty',
+                    'proj_doctors_select',
+                    'doctors-select',
+                    'proj_naturezway',
+                    'naturezway',
+                    'proj_coalition_la',
+                    'coalition-la',
+                  ]);
+                  const removedDomains = [
+                    'goldandgrove.com',
+                    'rosemira.com',
+                    'haomaearth.com',
+                    'juicebeauty.com',
+                    'doctorselect.us',
+                    'naturezway.com',
+                    'coalitionla.com',
+                  ];
+                  const hiddenIds = new Set([
+                    'proj_diyative',
+                    'diyative',
+                    'proj_premium_trends',
+                    'premium-trends',
+                  ]);
+                  const hiddenDomains = ['diyative.com', 'premiumtrendsshop.store'];
+
+                  return {
+                    ...p,
+                    sections: p.sections.map((s: any) => ({
+                      ...s,
+                      columns: (s.columns || []).map((c: any) => ({
+                        ...c,
+                        elements: (c.elements || []).map((el: any) => {
+                          if (el.type === 'workShowcase' && Array.isArray(el.content?.data?.projects)) {
+                            const cleanedProjects: any[] = el.content.data.projects
+                              .filter((ex: any) => {
+                                const dom = (ex.domainUrl || ex.url || '').toLowerCase();
+                                return (
+                                  !removedIds.has(ex.id) &&
+                                  !removedDomains.some((d) => dom.includes(d))
+                                );
+                              })
+                              .map((ex: any) => {
+                                const dom = (ex.domainUrl || ex.url || '').toLowerCase();
+                                const shouldHide =
+                                  hiddenIds.has(ex.id) ||
+                                  hiddenDomains.some((d) => dom.includes(d));
+                                return shouldHide ? { ...ex, isHidden: true } : ex;
+                              });
+
+                            const missing = requiredProjects.filter(
+                              (req) =>
+                                !cleanedProjects.some(
+                                  (ex) =>
+                                    ex.id === req.id ||
+                                    (ex.domainUrl &&
+                                      req.domainUrl &&
+                                      ex.domainUrl.toLowerCase().includes(req.domainUrl.toLowerCase()))
+                                )
+                            );
+
+                            return {
+                              ...el,
+                              content: {
+                                ...el.content,
+                                data: {
+                                  ...el.content.data,
+                                  projects: [...missing, ...cleanedProjects],
+                                },
+                              },
+                            };
+                          }
+                          return el;
+                        }),
+                      })),
+                    })),
+                  };
+                }
                 return p;
               })
           : [...INITIAL_DEMO_PAGES];
@@ -1232,8 +1337,31 @@ export class LocalStorageContentService implements ContentRepository {
 
       const storedGlobals = localStorage.getItem(STORAGE_KEYS.GLOBALS);
       if (!storedGlobals) {
-        localStorage.setItem(STORAGE_KEYS.GLOBALS, JSON.stringify(INITIAL_GLOBALS));
-        this.inMemoryGlobals = { ...INITIAL_GLOBALS };
+        let migratedGlobals: GlobalConfigurations = { ...INITIAL_GLOBALS };
+        try {
+          const legacyGlobals = localStorage.getItem('wpbakery_cms_globals_v2');
+          if (legacyGlobals) {
+            const parsedLegacy = JSON.parse(legacyGlobals);
+            migratedGlobals = {
+              ...INITIAL_GLOBALS,
+              ...parsedLegacy,
+              footer: {
+                ...INITIAL_GLOBALS.footer,
+                ...(parsedLegacy.footer || {}),
+                connectSocials:
+                  parsedLegacy.footer?.connectSocials && Array.isArray(parsedLegacy.footer.connectSocials.items)
+                    ? parsedLegacy.footer.connectSocials
+                    : INITIAL_GLOBALS.footer.connectSocials,
+              },
+              isBlogHidden: true,
+            };
+            localStorage.removeItem('wpbakery_cms_globals_v2');
+          }
+        } catch {
+          migratedGlobals = { ...INITIAL_GLOBALS };
+        }
+        localStorage.setItem(STORAGE_KEYS.GLOBALS, JSON.stringify(migratedGlobals));
+        this.inMemoryGlobals = migratedGlobals;
       } else {
         try {
           const parsedGlobals = JSON.parse(storedGlobals);
