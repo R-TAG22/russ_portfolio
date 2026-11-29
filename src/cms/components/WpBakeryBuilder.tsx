@@ -30,12 +30,17 @@ import {
   ColumnWidth,
   ElementType,
   StoreOrbitItem,
+  ProfileCarouselPhoto,
 } from '../types/schema';
 import { ELEMENT_REGISTRY } from '../registry/ElementRegistry';
 import { SelectedItem } from './PropertyInspector';
 import { DEFAULT_ORBIT_ITEMS } from '../../components/CirclesVisualization';
 import { RotatingSiteEditModal } from './RotatingSiteEditModal';
 import { RotatingSitesManagerModal } from './RotatingSitesManagerModal';
+import {
+  AboutCarouselPhotosManager,
+  resolveProfileCarouselPhotos,
+} from './AboutCarouselPhotosManager';
 import { contentService } from '../services/ContentServiceFactory';
 
 interface WpBakeryBuilderProps {
@@ -214,6 +219,43 @@ export const WpBakeryBuilder: React.FC<WpBakeryBuilderProps> = ({
         })
       );
     } catch {}
+  };
+
+  // ---------------- About Profile Carousel Multi-Photo Inline Handler ----------------
+  const handleUpdateProfileCarouselPhotos = (
+    rowId: string,
+    colId: string,
+    elId: string,
+    updatedPhotos: ProfileCarouselPhoto[]
+  ) => {
+    const newSections = page.sections.map((r) => {
+      if (r.id !== rowId) return r;
+      return {
+        ...r,
+        columns: r.columns.map((c) => {
+          if (c.id !== colId) return c;
+          return {
+            ...c,
+            elements: c.elements.map((e) => {
+              if (e.id !== elId) return e;
+              return {
+                ...e,
+                content: {
+                  ...e.content,
+                  data: {
+                    ...(e.content as any).data,
+                    carouselImages: updatedPhotos,
+                    imageUrl: updatedPhotos[0]?.url || '',
+                  },
+                },
+              };
+            }),
+          };
+        }),
+      };
+    });
+
+    onUpdatePage({ ...page, sections: newSections });
   };
 
   // ---------------- Row Operations ----------------
@@ -1003,6 +1045,31 @@ export const WpBakeryBuilder: React.FC<WpBakeryBuilderProps> = ({
                                         );
                                       })}
                                     </div>
+                                  </div>
+                                )}
+
+                                {/* Special About Carousel Multi-Picture Quick-Access for profileCard */}
+                                {el.type === 'profileCard' && (
+                                  <div
+                                    className="px-3 pb-3 pt-2 border-t border-slate-100 bg-[#F8FAFC]/70 rounded-b-lg"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    <AboutCarouselPhotosManager
+                                      compact={true}
+                                      photos={resolveProfileCarouselPhotos(
+                                        (el.content as any).data?.carouselImages,
+                                        (el.content as any).data?.imageUrl
+                                      )}
+                                      slideIntervalMs={(el.content as any).data?.slideIntervalMs || 3600}
+                                      onChangePhotos={(updatedPhotos) =>
+                                        handleUpdateProfileCarouselPhotos(
+                                          row.id,
+                                          col.id,
+                                          el.id,
+                                          updatedPhotos
+                                        )
+                                      }
+                                    />
                                   </div>
                                 )}
                               </div>

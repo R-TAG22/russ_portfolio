@@ -8,6 +8,8 @@ import sultansFabricsHero from '../../assets/images/sultans_fabrics_hero_1795626
 import sultansFabricsProof from '../../assets/images/sultans_fabrics_proof_1795626647719.jpg';
 import maderaBandsHero from '../../assets/images/madera_bands_hero_1795713657721.jpg';
 import maderaBandsProof from '../../assets/images/madera_bands_proof_1795713657478.jpg';
+import defaultAboutPhoto from '../../assets/images/regenerated_image_1788105382320.jpg';
+import secondaryAboutPhoto from '../../assets/images/regenerated_image_1788104909192.png';
 
 const STORAGE_KEYS = {
   PAGES: 'wpbakery_cms_pages_v3',
@@ -66,7 +68,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                 content: {
                   type: 'statusBadge',
                   data: {
-                    text: '• Available for High-Growth DTC Brands & Multi-Channel Ops',
+                    text: 'Available for E-Commerce Operations Roles',
                     statusDotColor: '#0EA5E9',
                   },
                 },
@@ -82,7 +84,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                     tag: 'h1',
                     fontSize: '4xl',
                     fontWeight: 'extrabold',
-                    subtitle: 'E-Commerce Catalog Architecture & Store Operations',
+                    subtitle: 'E-Commerce Operations & Catalog Systems Specialist',
                   },
                 },
               },
@@ -93,7 +95,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                 content: {
                   type: 'richText',
                   data: {
-                    html: '<p>E-Commerce & TikTok Shop Operations Specialist architecting enterprise catalog systems, high-compliance product launches, and end-to-end backend fulfillment across Shopify, TikTok Shop, and Home Depot.</p>',
+                    html: '<p>E-Commerce & TikTok Shop Operations Specialist architecting high-velocity catalog systems, zero-defect product launches, and multi-channel inventory synchronization across Shopify, TikTok Shop, Home Depot, and Amazon.</p>',
                   },
                 },
               },
@@ -108,7 +110,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                     url: '#contact',
                     style: 'primary',
                     size: 'lg',
-                    subtext: 'Available for High-Growth DTC Brands • EST / PST / GMT Aligned',
+                    subtext: 'Available for E-Commerce Operations Roles • EST / PST / GMT Aligned',
                   },
                 },
               },
@@ -119,9 +121,9 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                 content: {
                   type: 'statCounter',
                   data: {
-                    value: '25K+',
-                    label: 'Matrix Variants Built',
-                    detail: 'Multi-attribute wood, tops & custom hardware',
+                    value: '25,000+',
+                    label: 'SKU Variants Architected',
+                    detail: 'Multi-attribute matrices across 6 retail channels',
                   },
                 },
               },
@@ -133,8 +135,8 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                   type: 'statCounter',
                   data: {
                     value: '400–600',
-                    label: 'Daily SKU Velocity (4-VA Pod)',
-                    detail: '4-VA execution pod with internal QA',
+                    label: 'Daily QA-Validated Listings',
+                    detail: 'High-velocity execution pod with strict QA',
                   },
                 },
               },
@@ -145,8 +147,8 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                 content: {
                   type: 'statCounter',
                   data: {
-                    value: '4.8 ★',
-                    label: 'TikTok Shop SPS Rating',
+                    value: '4.8 / 5.0★',
+                    label: 'TikTok Shop Health Score',
                     detail: 'SPS compliance, FBT & SLA fulfillment',
                   },
                 },
@@ -362,7 +364,20 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                 content: {
                   type: 'profileCard',
                   data: {
-                    imageUrl: 'https://avatars.githubusercontent.com/u/121448425?v=4',
+                    imageUrl: defaultAboutPhoto,
+                    carouselImages: [
+                      {
+                        id: 'about-slide-1',
+                        url: defaultAboutPhoto,
+                        alt: 'Russell Taga-an - Studio Portrait',
+                      },
+                      {
+                        id: 'about-slide-2',
+                        url: secondaryAboutPhoto,
+                        alt: 'Russell Taga-an - Editorial Portrait',
+                      },
+                    ],
+                    slideIntervalMs: 3600,
                     name: 'Russell Taga-an',
                     caption: 'Operations & Catalog Systems Architect',
                   },
@@ -389,7 +404,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                 content: {
                   type: 'statusBadge',
                   data: {
-                    text: '• Available for High-Growth DTC Brands & Multi-Channel Ops',
+                    text: 'Available for E-Commerce Operations Roles',
                     statusDotColor: '#0EA5E9',
                   },
                 },
@@ -405,7 +420,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                     tag: 'h2',
                     fontSize: '2xl',
                     fontWeight: 'extrabold',
-                    subtitle: '4+ Years Systems & Catalog Leadership',
+                    subtitle: 'E-Commerce Operations & Catalog Systems Specialist driving catalog accuracy, marketplace compliance, and backend fulfillment efficiency for high-growth DTC and multi-channel brands.',
                   },
                 },
               },
@@ -416,7 +431,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                 content: {
                   type: 'richText',
                   data: {
-                    html: '<p>I engineer high-efficiency backend operations and catalog architectures for 7-figure e-commerce brands. From configuring massive <strong>25,000+ variant matrices</strong> with multi-attribute logic (finishes, materials, custom specifications) for luxury brands like <strong>Willow Bath and Vanity</strong>, to maintaining rigorous compliance and a <strong>4.8/5.0 seller health score on TikTok Shop</strong>, I eliminate the catalog errors, listing rejections, and inventory bottlenecks that stall scale.</p>',
+                    html: '<p>I build and govern the backend catalog and marketplace infrastructure that allows 7-figure e-commerce brands to scale without operational bottlenecks. From architecting 25,000+ multi-attribute product matrices across Shopify, Home Depot US, and Amazon to safeguarding a 4.8★ Shop Performance Score in high-scrutiny TikTok Shop categories, I eliminate listing rejections, stock discrepancies, and launch delays.</p>',
                   },
                 },
               },
@@ -472,31 +487,37 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                       {
                         title: 'TikTok Shop Operations Specialist',
                         company: 'Remote DTC Brand (Dietary Supplements & Health)',
-                        period: '2026 — Present',
+                        period: '2026 – Present',
                         bullets: [
-                          'Oversee daily TikTok Shop backend operations in high-scrutiny supplement niches, guaranteeing full adherence to platform health claims, nutritional labeling formatting, and documentation guidelines for 100% listing approvals.',
-                          'Orchestrate FBT (Fulfilled by TikTok) inbound replenishment, monitor dispatch SLAs, and minimize order cancellation rates to maintain an elite 4.8 / 5.0 Shop Performance Score.',
-                          'Drive GMV velocity through automated flash sales, discount coupon logic, affiliate sample logistics, and chargeback/dispute resolution.',
+                          'Protected revenue continuity in a heavily regulated supplement niche by enforcing strict FDA/platform listing compliance, compliant nutrition labeling, and proactive violation appeals—maintaining 100% catalog uptime.',
+                          'Sustained an elite 4.8 / 5.0 Shop Performance Score (SPS) by forecasting Fulfillment by TikTok (FBT) inbound replenishment, monitoring dispatch SLAs, and minimizing order cancellation rates.',
+                          'Accelerated gross merchandise value (GMV) velocity through structured flash sale rollouts, targeted promotional vouchers, and affiliate creator sample logistics.',
+                        ],
+                      },
+                      {
+                        title: 'Multi-Store Shopify Operations Contractor',
+                        company: 'Independent DTC E-Commerce Brands',
+                        period: '2026',
+                        bullets: [
+                          'Standardized high-converting product page architectures, variant taxonomies, and rapid creative deployment workflows across multiple storefronts—cutting new product launch turnaround times significantly.',
                         ],
                       },
                       {
                         title: 'E-Commerce Specialist & Catalog Systems Lead',
                         company: 'Willow Bath and Vanity Inc.',
-                        period: 'Feb 2022 — Apr 2026',
+                        period: 'Feb 2022 – Apr 2026',
                         bullets: [
-                          'Engineered and maintained complex multi-attribute catalogs exceeding 25,000+ variants (wood finishes, countertop cuts, custom hardware) across Shopify, WooCommerce, and Home Depot US.',
-                          'Architected bulk CSV ingestion templates, nested metafield mappings, and SEO tags, eradicating catalog inconsistencies across 3 retail channels.',
-                          'Directed batch Photoshop actions for thousands of luxury SKUs—producing pristine pure-white product cutouts, dimensional schematics, and web-compressed imagery.',
+                          'Architected and governed a 25,000+ variant luxury catalog (custom wood finishes, countertop cuts, hardware configurations) across 6 major retail channels: Shopify, WooCommerce, Home Depot US (IDM & CommerceHub), Amazon, Wayfair, and Etsy.',
+                          'Eliminated cross-channel overselling and listing rejections by engineering bulk CSV ingestion templates, nested metafield mappings, and automated Finale Inventory sync workflows.',
+                          'Directed batch Photoshop production pipelines for thousands of SKUs, delivering pure-white cutouts, technical dimension schematics, and web-optimized imagery.',
                         ],
                       },
                       {
-                        title: 'Creative Media & Data Integrity Specialist',
-                        company: 'Independent Creative & GekkoMultimedia',
-                        period: '2019 — 2023',
+                        title: 'Data Operations & Lead Intelligence Specialist',
+                        company: 'Commercial Property & Acquisition Teams',
+                        period: '2019 – Mar 2021',
                         bullets: [
-                          'Edited cinematic commercial clips, UGC ads, and Reels using Premiere Pro and DaVinci Resolve with professional color grading and sound design.',
-                          'Audited, cleansed, and restructured 3,000+ fabric retailer listings and public databases using advanced spreadsheet automation and verification checklists.',
-                          'Managed multi-channel order processing, fulfillment pipelines, and non-voice client support during high-volume seasonal spikes.',
+                          'Built automated Google Sheets verification pipelines using macros, VLOOKUP, and VBA alongside GIS and Secretary of State databases to deliver clean, high-intent commercial datasets for outbound acquisition teams.',
                         ],
                       },
                     ],
@@ -591,69 +612,116 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                     filters: ['All', 'Catalog Architecture', 'Marketplace Ops', 'Automation'],
                     projects: [
                       {
-                        id: 'proj_madera_bands',
-                        title: 'MADERA BANDS',
-                        client: 'Madera Bands',
-                        subtitle: 'SOCIAL MEDIA MANAGER ASSISTANT — CONTENT CREATION, EDITORIAL PLANNING & BRAND STRATEGY.',
-                        domainUrl: 'maderabands.com',
-                        category: 'social',
-                        previewBadge: 'SOCIAL MEDIA & CONTENT STRATEGY',
-                        metrics: 'Content · Planning · Strategy',
-                        vitalsScore: 'Multi-Platform Growth',
-                        description: 'Served as Social Media Manager Assistant driving content creation, monthly editorial calendars, short-form Reels/TikTok planning, and campaign strategy for handcrafted wood & meteorite wedding bands.',
+                        id: 'proj_willow_bath',
+                        title: 'WILLOW BATH AND VANITY INC.',
+                        client: 'Willow Bath & Vanity Inc.',
+                        subtitle: 'MULTI-CHANNEL CATALOG & INVENTORY INFRASTRUCTURE',
+                        domainUrl: 'willowbathandvanity.com',
+                        category: 'catalog',
+                        previewBadge: 'MULTI-CHANNEL CATALOG & INVENTORY INFRASTRUCTURE',
+                        metrics: '25,000+ SKUs Synced',
+                        vitalsScore: '6 Sales Channels',
+                        description: 'Architected and synchronized 25,000+ complex product variations across Shopify, WooCommerce, Home Depot US (IDM & CommerceHub), Amazon, Wayfair, and Etsy—maintaining 400–600 daily QA-validated updates with automated Finale Inventory tracking.',
                         highlights: [
-                          'Created engaging visual content, Reels/TikTok concepts, and storytelling carousels showcasing wood, meteorite, and tungsten wedding bands',
-                          'Planned and maintained structured monthly content calendars aligned with seasonal wedding peaks, product launches, and promotions',
-                          'Assisted with social media growth strategy, trend research, copywriting, audience engagement, and content performance tracking',
+                          'Eliminated retail portal ingestion errors at Home Depot US (IDM & CommerceHub) across 25,000+ multi-attribute vanity variations',
+                          'Standardized technical dimension schematics and batch Photoshop pure-white cutouts across every product family',
+                          'Prevented cross-channel stockouts across 6 concurrent sales channels via automated Finale Inventory synchronization',
                         ],
-                        tags: ['Social Media Strategy', 'Content Creation', 'Content Planning', 'Reels & TikTok'],
-                        imageUrl: maderaBandsHero,
+                        tags: ['Shopify', 'Home Depot IDM', 'CommerceHub', 'Finale Inventory', 'Amazon & Wayfair'],
+                        imageUrl: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85',
                         galleryImages: [
                           {
-                            id: 'g_mb_1',
-                            url: maderaBandsHero,
-                            caption: 'Madera Bands Handcrafted Walnut Wood & Meteorite Inlay Wedding Bands Visual Showcase',
-                            altText: 'Brand Content Showcase',
+                            id: 'g_wb_1',
+                            url: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=85',
+                            caption: 'Willow Bath and Vanity Inc. — 25,000+ Variant Luxury Collection Showroom',
+                            altText: 'Catalog Infrastructure',
                           },
                           {
-                            id: 'g_mb_2',
-                            url: maderaBandsProof,
-                            caption: 'Editorial Flat-Lay Campaign Direction & Couples Ring Box Social Storytelling',
-                            altText: 'Campaign Direction',
+                            id: 'g_wb_2',
+                            url: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=85',
+                            caption: 'Multi-Attribute Wood Finishes, Stone Tops & Hardware Configuration Matrix',
+                            altText: 'Variant Matrix Proof',
+                          },
+                          {
+                            id: 'g_wb_3',
+                            url: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1400&q=85',
+                            caption: 'Home Depot US (IDM & CommerceHub) Specification & Dimension Schematic Pipeline',
+                            altText: 'Retail Portal QA',
+                          },
+                          {
+                            id: 'g_wb_4',
+                            url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85',
+                            caption: 'Automated Finale Inventory Synchronization Across 6 Concurrent Sales Channels',
+                            altText: '6-Channel Sync',
                           },
                         ],
-                        url: 'https://maderabands.com/',
+                        url: 'https://willowbathandvanity.com/',
+                        actionLabel: 'CASE STUDY',
+                      },
+                      {
+                        id: 'proj_sultans_fabrics',
+                        title: "SULTAN'S FINE FABRICS",
+                        client: "Sultan's Fine Fabrics",
+                        subtitle: 'ENTERPRISE CATALOG AUDIT & FLAT-FILE RESTRUCTURING',
+                        domainUrl: 'sultansfinefabrics.com',
+                        category: 'catalog',
+                        previewBadge: 'ENTERPRISE CATALOG AUDIT & FLAT-FILE RESTRUCTURING',
+                        metrics: '3,000+ SKUs Audited',
+                        vitalsScore: 'Zero Bulk Errors',
+                        description: 'Executed a complete 3,000+ SKU inventory audit, variant deduplication, and Shopify flat-file taxonomy overhaul—eliminating catalog deadlocks and accelerating bulk merchandising updates.',
+                        highlights: [
+                          'Audited and deduplicated 3,000+ textile variants to establish a single, clean Shopify Plus source of truth',
+                          'Restructured fiber, weave, colorway, and yardage metafield taxonomies for instant storefront filtering',
+                          'Engineered pre-validated Shopify flat-file ingestion pipelines that cut bulk update errors to zero',
+                        ],
+                        tags: ['Shopify Plus', 'CSV Flat-Files', '3,000+ SKU Audit', 'Taxonomy Overhaul'],
+                        imageUrl: sultansFabricsHero,
+                        galleryImages: [
+                          {
+                            id: 'g_sff_1',
+                            url: sultansFabricsHero,
+                            caption: "Sultan's Fine Fabrics — Restructured Luxury Upholstery & Drapery Catalog",
+                            altText: 'Storefront Proof',
+                          },
+                          {
+                            id: 'g_sff_2',
+                            url: sultansFabricsProof,
+                            caption: '3,000+ SKU Deduplicated Swatch Taxonomy & Zero-Error Flat-File Matrix',
+                            altText: 'Catalog Audit Proof',
+                          },
+                        ],
+                        url: 'https://www.sultansfinefabrics.com/',
                         actionLabel: 'CASE STUDY',
                       },
                       {
                         id: 'proj_skin_by_brownlee',
                         title: 'SKIN BY BROWNLEE & CO.',
                         client: 'Skin by Brownlee & Co.',
-                        subtitle: 'CLINICAL ACNE-CLEARING SKINCARE STOREFRONT OPTIMIZATION & LISTING GOVERNANCE.',
+                        subtitle: 'CLINICAL SKINCARE STOREFRONT & LISTING GOVERNANCE',
                         domainUrl: 'skinbybrownleeandco.com',
-                        category: 'Skin Nutrition & Wellness',
-                        previewBadge: 'CLINICAL SKINCARE DTC',
+                        category: 'wellness',
+                        previewBadge: 'CLINICAL SKINCARE STOREFRONT & LISTING GOVERNANCE',
                         metrics: '+40% Launch Velocity',
-                        vitalsScore: '99/100 Core Vitals',
-                        description: 'Structured custom Shopify page templates, clinical product listing governance, bundle inventory sync, and compliant mobile checkout flows.',
+                        vitalsScore: '100% Data Accuracy',
+                        description: 'Standardized high-converting Shopify product templates, bundle inventory sync rules, and compliant skincare ingredient/usage governance—accelerating campaign launch velocity by 40%.',
                         highlights: [
-                          'Built standardized Shopify product & regimen page templates accelerating SKU launches by 40%',
-                          'Enforced clinical ingredient disclosure governance, clean SEO metadata, and collection filtering',
-                          'Synchronized skincare kit & single-bottle inventory feeds to prevent oversells during promos',
+                          'Standardized Shopify product and regimen templates cutting campaign launch turnaround time by 40%',
+                          'Enforced strict product data accuracy for clinical skincare formulations, active ingredients, and usage directions',
+                          'Aligned bundle-to-component inventory sync rules and friction-free mobile checkout paths to prevent promo oversells',
                         ],
-                        tags: ['Shopify', 'Listing Compliance', 'Custom Templates', 'Inventory Sync'],
+                        tags: ['Shopify', 'Listing Governance', 'Bundle Inventory Sync', 'Template Architecture'],
                         imageUrl: skinByBrownleeHero,
                         galleryImages: [
                           {
                             id: 'g_sbb_1',
                             url: skinByBrownleeHero,
-                            caption: 'Skin by Brownlee & Co. Clinical Skincare Collection & Storefront Showcase',
+                            caption: 'Skin by Brownlee & Co. — Standardized Clinical Skincare Storefront Architecture',
                             altText: 'Storefront Proof',
                           },
                           {
                             id: 'g_sbb_2',
                             url: skinByBrownleeProof,
-                            caption: '4-Step Acne-Clearing Regimen Kit Merchandising & Bundle Inventory Structure',
+                            caption: 'Clinical Regimen Bundle Inventory Sync & Formulation Governance',
                             altText: 'Regimen Kit Proof',
                           },
                         ],
@@ -661,73 +729,73 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                         actionLabel: 'CASE STUDY',
                       },
                       {
+                        id: 'proj_madera_bands',
+                        title: 'MADERA BANDS',
+                        client: 'Madera Bands',
+                        subtitle: 'CONTENT OPERATIONS & MULTI-CHANNEL PUBLISHING',
+                        domainUrl: 'maderabands.com',
+                        category: 'social',
+                        previewBadge: 'CONTENT OPERATIONS & MULTI-CHANNEL PUBLISHING',
+                        metrics: '3-Channel Publishing Engine',
+                        vitalsScore: 'TikTok · IG · Pinterest',
+                        description: 'Engineered structured monthly editorial calendars, cross-platform scheduling workflows (TikTok, Instagram, Pinterest), and visual asset pipelines for handcrafted wood and meteorite wedding bands—driving consistent organic reach and brand cohesion.',
+                        highlights: [
+                          'Built repeatable monthly editorial calendars synchronizing product launches and seasonal wedding campaigns across TikTok, Instagram, and Pinterest',
+                          'Engineered conversion-focused visual storytelling pipelines highlighting handcrafted wood, meteorite, and tungsten ring craftsmanship',
+                          'Standardized cross-platform scheduling workflows, hook frameworks, and asset QA to maintain consistent organic reach and brand cohesion',
+                        ],
+                        tags: ['Content Operations', 'Multi-Channel Publishing', 'TikTok & Instagram', 'Pinterest'],
+                        imageUrl: maderaBandsHero,
+                        galleryImages: [
+                          {
+                            id: 'g_mb_1',
+                            url: maderaBandsHero,
+                            caption: 'Madera Bands — Conversion-Focused Craftsmanship Visual Asset Pipeline',
+                            altText: 'Visual Pipeline',
+                          },
+                          {
+                            id: 'g_mb_2',
+                            url: maderaBandsProof,
+                            caption: 'Cross-Platform Editorial Campaign Direction for TikTok, Instagram & Pinterest',
+                            altText: 'Publishing Engine',
+                          },
+                        ],
+                        url: 'https://maderabands.com/',
+                        actionLabel: 'CASE STUDY',
+                      },
+                      {
                         id: 'proj_canton_roast',
                         title: 'CANTON ROAST',
                         client: 'Canton Roast',
-                        subtitle: 'AUTHENTIC CANTONESE ROAST MEATS, ONLINE ORDERING UX & CATERING MENU OPERATIONS.',
+                        subtitle: 'HIGH-CONVERSION ORDERING & MODIFIER ARCHITECTURE',
                         domainUrl: 'cantonroast.com',
-                        category: 'Curated Trends & DTC',
-                        previewBadge: 'CULINARY & ONLINE ORDERING',
-                        metrics: '+165% Online Order Flow',
-                        vitalsScore: '98/100 Mobile Speed',
-                        description: 'Structured high-converting online ordering menus, portion & cut modifiers, family feast bundles, and catering pickup workflows.',
+                        category: 'dtc',
+                        previewBadge: 'HIGH-CONVERSION ORDERING & MODIFIER ARCHITECTURE',
+                        metrics: 'Zero-Friction Mobile UX',
+                        vitalsScore: 'AOV-Optimized Flow',
+                        description: 'Structured complex product modifier logic, family bundle configurations, and mobile-first checkout flows to maximize average order value (AOV) and eliminate order-routing friction.',
                         highlights: [
-                          'Normalized roast duck, char siu, and crispy pork belly menu modifiers (whole, half, pound cuts & sides)',
-                          'Streamlined mobile-first platter browsing and sub-30-second self-serve online reordering',
-                          'Organized family feast bundles and catering pickup lead-time logic reducing manual phone inquiries',
+                          'Engineered structured cut, portion, and side modifier matrices eliminating order-routing ambiguity for kitchen fulfillment',
+                          'Architected high-margin family feast bundle configurations engineered to lift average order value (AOV)',
+                          'Deployed zero-friction mobile-first ordering flows enabling rapid self-serve checkout and scheduled catering pickups',
                         ],
-                        tags: ['Online Ordering', 'Menu Architecture', 'Mobile UX', 'Catering Ops'],
+                        tags: ['Modifier Architecture', 'Bundle AOV Logic', 'Mobile-First UX', 'Order Routing'],
                         imageUrl: cantonRoastHero,
                         galleryImages: [
                           {
                             id: 'g_cr_1',
                             url: cantonRoastHero,
-                            caption: 'Canton Roast Signature Roast Duck & Glazed Char Siu Digital Menu Showcase',
-                            altText: 'Storefront Proof',
+                            caption: 'Canton Roast — High-Conversion Mobile Ordering & Product Modifier Architecture',
+                            altText: 'Ordering UX Proof',
                           },
                           {
                             id: 'g_cr_2',
                             url: cantonRoastProof,
-                            caption: 'Family Feast Platter Bundles & Catering Tray Ordering Matrix',
-                            altText: 'Catering Menu Proof',
+                            caption: 'AOV-Focused Family Feast Bundle Configurations & Catering Fulfillment Matrix',
+                            altText: 'Bundle Architecture',
                           },
                         ],
                         url: 'https://cantonroast.com/',
-                        actionLabel: 'CASE STUDY',
-                      },
-                      {
-                        id: 'proj_sultans_fabrics',
-                        title: "SULTAN'S FINE FABRICS",
-                        client: "Sultan's Fine Fabrics",
-                        subtitle: '3,000+ SKU LUXURY TEXTILE CATALOG AUDIT, BULK CSV CLEANUP & SWATCH TAXONOMY.',
-                        domainUrl: 'sultansfinefabrics.com',
-                        category: 'Luxury Catalog Architecture',
-                        previewBadge: 'LUXURY TEXTILES & CATALOG AUDIT',
-                        metrics: '3,000+ SKUs Audited',
-                        vitalsScore: '99/100 Catalog Parity',
-                        description: 'Executed complete 3,000+ variant inventory audit, SKU rationalization, attribute mapping, and bulk CSV flat-file ingestion pipelines.',
-                        highlights: [
-                          'Audited and rationalized 3,000+ upholstery and drapery textile variants eliminating duplicate SKUs',
-                          'Mapped fiber composition, weave, colorway, and yardage/swatch metafields for instant filtering',
-                          'Built pre-validated bulk CSV flat-file ingestion pipelines eliminating seasonal catalog import deadlocks',
-                        ],
-                        tags: ['Shopify Plus', 'CSV Flat-Files', '3,000+ SKU Audit', 'Variant Taxonomy'],
-                        imageUrl: sultansFabricsHero,
-                        galleryImages: [
-                          {
-                            id: 'g_sff_1',
-                            url: sultansFabricsHero,
-                            caption: "Sultan's Fine Fabrics Luxury Upholstery Velvet, Jacquard & Linen Collection",
-                            altText: 'Storefront Proof',
-                          },
-                          {
-                            id: 'g_sff_2',
-                            url: sultansFabricsProof,
-                            caption: '3,000+ SKU Color-Indexed Swatch Taxonomy & Multi-Variant Attribute Matrix',
-                            altText: 'Catalog Audit Proof',
-                          },
-                        ],
-                        url: 'https://www.sultansfinefabrics.com/',
                         actionLabel: 'CASE STUDY',
                       },
                       {
@@ -736,7 +804,7 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                         client: 'Premium Trends DTC',
                         subtitle: 'HIGH-VELOCITY CURATED TRENDING LIFESTYLE PRODUCTS & CONSUMER GOODS.',
                         domainUrl: 'premiumtrendsshop.store',
-                        category: 'Curated Trends & DTC',
+                        category: 'dtc',
                         previewBadge: 'CURATED TRENDS & DTC',
                         metrics: '+195% Mobile Checkout Rate',
                         vitalsScore: '98/100 Lighthouse',
@@ -753,59 +821,12 @@ const INITIAL_DEMO_PAGES: PageDocument[] = [
                         isHidden: true,
                       },
                       {
-                        id: 'proj_willow_bath',
-                        title: 'Willow Bath and Vanity Inc.',
-                        client: 'Willow Bath & Vanity Inc.',
-                        subtitle: 'Luxury Bathroom Vanities & Multi-Channel Ops',
-                        domainUrl: 'willowbathandvanity.com',
-                        category: 'Luxury Catalog Architecture',
-                        previewBadge: 'LUXURY BATHROOM CATALOG',
-                        metrics: '25,000+ Active SKUs',
-                        vitalsScore: '99/100 Core Vitals',
-                        description: 'Architected 25,000+ variant matrices with nested countertop cutouts, finishes, and custom hardware logic across Shopify, WooCommerce, and Home Depot US with automated inventory flat-files.',
-                        highlights: [
-                          'Architected 25,000+ variant matrices with nested countertop cutouts, finishes, and custom hardware logic across Shopify and Home Depot',
-                          'Engineered bulk CSV ingestion pipelines eradicating catalog drift across 3 retail channels',
-                          'Directed batch Photoshop actions producing pristine pure-white product cutouts and dimensional schematics',
-                        ],
-                        tags: ['Shopify Plus', 'Home Depot US', 'Photoshop Batch', 'Metafields', 'FBT Logistics'],
-                        imageUrl: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85',
-                        galleryImages: [
-                          {
-                            id: 'g_wb_1',
-                            url: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=85',
-                            caption: 'Luxury Double Vanity & Master Suite Catalog Overview',
-                            altText: 'Showroom Suite Proof',
-                          },
-                          {
-                            id: 'g_wb_2',
-                            url: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=85',
-                            caption: 'Freestanding Modern Vanity Detail & Brushed Brass Hardware Matrix',
-                            altText: 'Hardware Finish Variant Matrix',
-                          },
-                          {
-                            id: 'g_wb_3',
-                            url: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1400&q=85',
-                            caption: '25,000+ SKU Variant Matrix Architecture & Metafields Flat-File Schema',
-                            altText: 'Catalog Architecture Proof',
-                          },
-                          {
-                            id: 'g_wb_4',
-                            url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85',
-                            caption: 'Home Depot US & Shopify Bulk Ingestion Inventory Pipeline',
-                            altText: 'Multi-Channel Inventory Proof',
-                          },
-                        ],
-                        url: 'https://willowbathandvanity.com/',
-                        actionLabel: 'CASE STUDY',
-                      },
-                      {
                         id: 'proj_diyative',
                         title: 'DIYATIVE — 3D MODELS',
                         client: 'DIYATIVE Brand',
                         subtitle: '3D MECHANICAL WOODEN KITS, TIKTOK SHOP ONBOARDING & FBT DISPATCH.',
                         domainUrl: 'diyative.com',
-                        category: 'Curated Trends & DTC',
+                        category: 'dtc',
                         previewBadge: 'TIKTOK SHOP & FBT LOGISTICS',
                         metrics: '4.8★ SPS Score',
                         vitalsScore: '98/100 FBT Health',
@@ -1184,6 +1205,32 @@ export class LocalStorageContentService implements ContentRepository {
         // Strictly filter out any removed pages (packages or faq) and migrate legacy homepage avatar
         const NEW_HOMEPAGE_PHOTO =
           'https://raw.githubusercontent.com/R-TAG22/russ_portfolio/a541ec1c3199f7d3192df4e3f3a718948e02219c/src/assets/images/regenerated_image_1788104909192.png';
+        const COPY_UPGRADE_KEY = 'wpbakery_cms_copy_upgrade_v1';
+        const needsExecutiveCopyUpgrade = !localStorage.getItem(COPY_UPGRADE_KEY);
+
+        const getSeedElementById = (pageSlug: string, elementId: string): any | undefined => {
+          const seedPage = INITIAL_DEMO_PAGES.find((dp) => dp.slug === pageSlug);
+          return seedPage?.sections
+            ?.flatMap((s) => s.columns)
+            ?.flatMap((c) => c.elements)
+            ?.find((e) => e.id === elementId);
+        };
+
+        const homeCopyElementIds = new Set([
+          'el_home_status_badge',
+          'el_home_heading',
+          'el_home_subhead',
+          'el_home_stat_variants',
+          'el_home_stat_velocity',
+          'el_home_stat_rating',
+        ]);
+        const aboutCopyElementIds = new Set([
+          'el_about_status_badge',
+          'el_about_heading',
+          'el_about_bio',
+          'el_about_experience_timeline',
+        ]);
+
         const sanitized = Array.isArray(parsed)
           ? parsed
               .filter((p: any) => p.slug !== 'packages' && p.slug !== 'faq')
@@ -1196,6 +1243,15 @@ export class LocalStorageContentService implements ContentRepository {
                       columns: (s.columns || []).map((c: any) => ({
                         ...c,
                         elements: (c.elements || []).map((el: any) => {
+                          if (needsExecutiveCopyUpgrade && homeCopyElementIds.has(el.id)) {
+                            const seedEl = getSeedElementById('homepage', el.id);
+                            if (seedEl) {
+                              return {
+                                ...el,
+                                content: JSON.parse(JSON.stringify(seedEl.content)),
+                              };
+                            }
+                          }
                           if (
                             el.type === 'profileOrbit' &&
                             el.content?.data &&
@@ -1219,6 +1275,71 @@ export class LocalStorageContentService implements ContentRepository {
                     })),
                   };
                 }
+                if (p.slug === 'about' && Array.isArray(p.sections)) {
+                  return {
+                    ...p,
+                    sections: p.sections.map((s: any) => ({
+                      ...s,
+                      columns: (s.columns || []).map((c: any) => ({
+                        ...c,
+                        elements: (c.elements || []).map((el: any) => {
+                          if (needsExecutiveCopyUpgrade && aboutCopyElementIds.has(el.id)) {
+                            const seedEl = getSeedElementById('about', el.id);
+                            if (seedEl) {
+                              return {
+                                ...el,
+                                content: JSON.parse(JSON.stringify(seedEl.content)),
+                              };
+                            }
+                          }
+                          if (
+                            el.type === 'profileCard' &&
+                            el.content?.data &&
+                            !Array.isArray(el.content.data.carouselImages)
+                          ) {
+                            const existingUrl = el.content.data.imageUrl;
+                            const isLegacyAvatar =
+                              !existingUrl ||
+                              existingUrl === 'https://avatars.githubusercontent.com/u/121448425?v=4';
+                            const seededImages = isLegacyAvatar
+                              ? [
+                                  {
+                                    id: 'about-slide-1',
+                                    url: defaultAboutPhoto,
+                                    alt: 'Russell Taga-an - Studio Portrait',
+                                  },
+                                  {
+                                    id: 'about-slide-2',
+                                    url: secondaryAboutPhoto,
+                                    alt: 'Russell Taga-an - Editorial Portrait',
+                                  },
+                                ]
+                              : [
+                                  {
+                                    id: 'about-slide-1',
+                                    url: existingUrl,
+                                    alt: el.content.data.name || 'Russell Taga-an',
+                                  },
+                                ];
+                            return {
+                              ...el,
+                              content: {
+                                ...el.content,
+                                data: {
+                                  ...el.content.data,
+                                  imageUrl: seededImages[0].url,
+                                  carouselImages: seededImages,
+                                  slideIntervalMs: el.content.data.slideIntervalMs || 3600,
+                                },
+                              },
+                            };
+                          }
+                          return el;
+                        }),
+                      })),
+                    })),
+                  };
+                }
                 if (p.slug === 'work' && Array.isArray(p.sections)) {
                   const defaultWorkPage = INITIAL_DEMO_PAGES.find((dp) => dp.slug === 'work');
                   const defaultWorkProjects: any[] =
@@ -1227,10 +1348,11 @@ export class LocalStorageContentService implements ContentRepository {
                       ?.flatMap((c) => c.elements)
                       ?.find((e) => e.type === 'workShowcase')?.content as any)?.data?.projects || [];
                   const requiredProofIds = [
-                    'proj_madera_bands',
-                    'proj_skin_by_brownlee',
-                    'proj_canton_roast',
+                    'proj_willow_bath',
                     'proj_sultans_fabrics',
+                    'proj_skin_by_brownlee',
+                    'proj_madera_bands',
+                    'proj_canton_roast',
                   ];
                   const requiredProjects = defaultWorkProjects.filter((dp) =>
                     requiredProofIds.includes(dp.id)
@@ -1289,7 +1411,32 @@ export class LocalStorageContentService implements ContentRepository {
                                 const shouldHide =
                                   hiddenIds.has(ex.id) ||
                                   hiddenDomains.some((d) => dom.includes(d));
-                                return shouldHide ? { ...ex, isHidden: true } : ex;
+                                const baseProj = shouldHide ? { ...ex, isHidden: true } : ex;
+
+                                if (needsExecutiveCopyUpgrade) {
+                                  const matchedSeed = defaultWorkProjects.find(
+                                    (dp) =>
+                                      dp.id === baseProj.id ||
+                                      (dp.domainUrl &&
+                                        dom.includes(dp.domainUrl.toLowerCase()))
+                                  );
+                                  if (matchedSeed && requiredProofIds.includes(matchedSeed.id)) {
+                                    return {
+                                      ...baseProj,
+                                      title: matchedSeed.title,
+                                      client: matchedSeed.client,
+                                      subtitle: matchedSeed.subtitle,
+                                      category: matchedSeed.category,
+                                      previewBadge: matchedSeed.previewBadge,
+                                      metrics: matchedSeed.metrics,
+                                      vitalsScore: matchedSeed.vitalsScore,
+                                      description: matchedSeed.description,
+                                      highlights: [...matchedSeed.highlights],
+                                      tags: [...matchedSeed.tags],
+                                    };
+                                  }
+                                }
+                                return baseProj;
                               });
 
                             const missing = requiredProjects.filter(
@@ -1303,13 +1450,29 @@ export class LocalStorageContentService implements ContentRepository {
                                 )
                             );
 
+                            let mergedProjects = [...missing, ...cleanedProjects];
+                            if (needsExecutiveCopyUpgrade) {
+                              const orderIndex = (proj: any) => {
+                                const dom = (proj.domainUrl || proj.url || '').toLowerCase();
+                                const idx = requiredProjects.findIndex(
+                                  (rp) =>
+                                    rp.id === proj.id ||
+                                    (rp.domainUrl && dom.includes(rp.domainUrl.toLowerCase()))
+                                );
+                                return idx === -1 ? 999 : idx;
+                              };
+                              mergedProjects = [...mergedProjects].sort(
+                                (a, b) => orderIndex(a) - orderIndex(b)
+                              );
+                            }
+
                             return {
                               ...el,
                               content: {
                                 ...el.content,
                                 data: {
                                   ...el.content.data,
-                                  projects: [...missing, ...cleanedProjects],
+                                  projects: mergedProjects,
                                 },
                               },
                             };
@@ -1325,6 +1488,9 @@ export class LocalStorageContentService implements ContentRepository {
           : [...INITIAL_DEMO_PAGES];
         this.inMemoryPages = sanitized.length > 0 ? sanitized : [...INITIAL_DEMO_PAGES];
         localStorage.setItem(STORAGE_KEYS.PAGES, JSON.stringify(this.inMemoryPages));
+        if (needsExecutiveCopyUpgrade) {
+          localStorage.setItem(COPY_UPGRADE_KEY, '1');
+        }
       }
 
       const storedMedia = localStorage.getItem(STORAGE_KEYS.MEDIA);
@@ -1402,6 +1568,9 @@ export class LocalStorageContentService implements ContentRepository {
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(STORAGE_KEYS.PAGES, JSON.stringify(this.inMemoryPages));
+        window.dispatchEvent(
+          new CustomEvent('content_service_pages_updated', { detail: this.inMemoryPages })
+        );
       } catch (err) {
         console.error('Failed to persist pages to localStorage', err);
       }

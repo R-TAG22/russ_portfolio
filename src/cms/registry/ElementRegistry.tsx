@@ -60,6 +60,11 @@ import { RotatingSitesManagerModal } from '../components/RotatingSitesManagerMod
 import { RotatingSiteEditModal } from '../components/RotatingSiteEditModal';
 import { MediaGalleryModal } from '../components/MediaGalleryModal';
 import { contentService } from '../services/ContentServiceFactory';
+import { AboutPortrait } from '../../components/AboutPortrait';
+import {
+  AboutCarouselPhotosManager,
+  resolveProfileCarouselPhotos,
+} from '../components/AboutCarouselPhotosManager';
 
 export interface ElementRegistryEntry {
   type: ElementType;
@@ -1205,20 +1210,21 @@ const ProfileCardRender: React.FC<{ content: ProfileCardContent; settings: Eleme
   content,
   settings,
 }) => {
-  const photo = content.imageUrl || defaultAboutPhoto;
+  const photos = resolveProfileCarouselPhotos(content.carouselImages, content.imageUrl);
+  const slides = photos.map((p, idx) => ({
+    id: p.id || `cms-about-slide-${idx}`,
+    src: p.url || defaultAboutPhoto,
+    alt: p.alt || content.name || 'Russell Taga-an',
+  }));
 
   return (
     <div className={`w-full flex flex-col items-center justify-center text-center p-2 ${settings.customClass || ''}`}>
-      <div className="relative w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] lg:w-[380px] lg:h-[380px] flex items-center justify-center">
-        <div className="absolute inset-[-12px] bg-gradient-to-tr from-[#38BDF8]/40 via-[#0EA5E9]/30 to-[#1E3A5F]/25 blur-2xl -z-10 animate-hero-glow" />
-        <div className="absolute inset-[-3px] bg-gradient-to-br from-[#38BDF8] via-[#1E3A5F] to-[#7DD3FC] opacity-80 -z-10 shadow-xl animate-hero-morph" />
-        <div className="relative w-full h-full flex items-center justify-center overflow-hidden shadow-2xl border-4 border-white bg-white animate-hero-morph">
-          <img
-            src={photo}
-            alt={content.name || 'Russell Taga-an'}
-            className="w-full h-full object-cover object-[35%_center] select-none scale-105"
-          />
-        </div>
+      <div className="relative w-[240px] h-[240px] sm:w-[320px] sm:h-[320px] lg:w-[360px] lg:h-[360px] flex items-center justify-center mb-4">
+        <AboutPortrait
+          className="w-full h-full"
+          slides={slides}
+          intervalMs={content.slideIntervalMs || 3600}
+        />
       </div>
       <div className="mt-4">
         <h3 className="font-urbanist font-extrabold text-xl text-[#1E3A5F]">
@@ -1227,6 +1233,9 @@ const ProfileCardRender: React.FC<{ content: ProfileCardContent; settings: Eleme
         <p className="text-xs font-semibold text-[#0EA5E9] mt-0.5">
           {content.caption || 'Operations & Catalog Systems Architect'}
         </p>
+        <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-[10px] font-bold text-[#2D5D86]">
+          <span>{slides.length} {slides.length === 1 ? 'Photo' : 'Photos'} · Auto-Slide Carousel</span>
+        </div>
       </div>
     </div>
   );
@@ -1236,35 +1245,47 @@ const ProfileCardEditor: React.FC<{
   content: ProfileCardContent;
   onUpdateContent: (c: ProfileCardContent) => void;
 }> = ({ content, onUpdateContent }) => {
+  const photos = resolveProfileCarouselPhotos(content.carouselImages, content.imageUrl);
+
   return (
-    <div className="space-y-3 text-xs">
-      <UniversalImageUploader
-        label="Profile Card Portrait Photo"
-        value={content.imageUrl || ''}
-        onChange={(url) => onUpdateContent({ ...content, imageUrl: url })}
-        aspectRatio="1/1"
-        compact={true}
-        galleryTitle="Choose Profile Portrait from Media Gallery"
-        placeholder="Leave blank to use Russell's default portrait..."
-        helperText="Drag & drop portrait, browse device, or pop out Media Gallery."
+    <div className="space-y-4 text-xs">
+      <AboutCarouselPhotosManager
+        photos={photos}
+        slideIntervalMs={content.slideIntervalMs || 3600}
+        onChangePhotos={(updatedPhotos) =>
+          onUpdateContent({
+            ...content,
+            carouselImages: updatedPhotos,
+            imageUrl: updatedPhotos[0]?.url || '',
+          })
+        }
+        onChangeInterval={(intervalMs) =>
+          onUpdateContent({
+            ...content,
+            slideIntervalMs: intervalMs,
+          })
+        }
       />
-      <div>
-        <label className="block font-bold text-[#1E3A5F] mb-1">Full Name</label>
-        <input
-          type="text"
-          value={content.name || ''}
-          onChange={(e) => onUpdateContent({ ...content, name: e.target.value })}
-          className="w-full px-3 py-1.5 rounded-lg border border-[#BCD5E6] bg-white text-[#1E3A5F]"
-        />
-      </div>
-      <div>
-        <label className="block font-bold text-[#1E3A5F] mb-1">Caption / Subtitle</label>
-        <input
-          type="text"
-          value={content.caption || ''}
-          onChange={(e) => onUpdateContent({ ...content, caption: e.target.value })}
-          className="w-full px-3 py-1.5 rounded-lg border border-[#BCD5E6] bg-white text-[#1E3A5F]"
-        />
+
+      <div className="pt-2 border-t border-slate-100 space-y-3">
+        <div>
+          <label className="block font-bold text-[#1E3A5F] mb-1">Full Name</label>
+          <input
+            type="text"
+            value={content.name || ''}
+            onChange={(e) => onUpdateContent({ ...content, name: e.target.value })}
+            className="w-full px-3 py-1.5 rounded-lg border border-[#BCD5E6] bg-white text-[#1E3A5F]"
+          />
+        </div>
+        <div>
+          <label className="block font-bold text-[#1E3A5F] mb-1">Caption / Subtitle</label>
+          <input
+            type="text"
+            value={content.caption || ''}
+            onChange={(e) => onUpdateContent({ ...content, caption: e.target.value })}
+            className="w-full px-3 py-1.5 rounded-lg border border-[#BCD5E6] bg-white text-[#1E3A5F]"
+          />
+        </div>
       </div>
     </div>
   );

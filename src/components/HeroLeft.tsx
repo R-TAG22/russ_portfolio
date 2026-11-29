@@ -50,7 +50,7 @@ export const HeroLeft: React.FC<HeroLeftProps> = ({ onOpenHire }) => {
         className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-white/90 border border-[#BCD5E6] shadow-xs text-[11px] sm:text-xs font-bold text-[#1E3A5F] mb-2 sm:mb-3 select-none backdrop-blur-xs"
       >
         <span className="w-2 h-2 rounded-full bg-[#0EA5E9] shadow-[0_0_8px_#38BDF8] animate-pulse shrink-0" />
-        <span>Available for Remote Work</span>
+        <span>Available for E-Commerce Operations Roles</span>
       </div>
 
       {/* Client Magnet Typewriter Heading */}

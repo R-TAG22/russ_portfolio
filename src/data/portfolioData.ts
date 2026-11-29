@@ -31,9 +31,9 @@ export interface MetricItem {
 }
 
 export const METRICS: MetricItem[] = [
-  { id: 'variants', value: '25K+', label: 'Matrix Variants Built', detail: 'Multi-attribute wood, tops & custom hardware' },
-  { id: 'velocity', value: '400–600', label: 'Daily SKU Velocity', detail: '4-VA execution pod with internal QA' },
-  { id: 'tiktok-score', value: '4.8★', label: 'TikTok Shop Rating', detail: 'SPS compliance, FBT & SLA fulfillment' },
+  { id: 'variants', value: '25,000+', label: 'SKU Variants Architected', detail: 'Multi-attribute wood, tops & custom hardware' },
+  { id: 'velocity', value: '400–600', label: 'Daily QA-Validated Listings', detail: '4-VA execution pod with internal QA' },
+  { id: 'tiktok-score', value: '4.8 / 5.0★', label: 'TikTok Shop Health Score', detail: 'SPS compliance, FBT & SLA fulfillment' },
 ];
 
 export const TECH_STACK = [
@@ -159,7 +159,7 @@ export const PERSONAL_INFO = {
   email: 'tagaan01@gmail.com',
   phone: '+63 929 6937 829',
   location: 'Malabon City, Philippines',
-  status: 'Available for High-Growth DTC Brands & Multi-Channel Ops',
+  status: 'Available for E-Commerce Operations Roles',
   availabilityDetails: 'Full-time & Part-time — EST, PST, GMT & AEST',
   avatarUrl: 'https://avatars.githubusercontent.com/u/121448425?v=4',
   resumePdfUrl: 'https://r-tag22.github.io/my_personal_site/Russell-T-Resume.pdf',
@@ -168,9 +168,9 @@ export const PERSONAL_INFO = {
   upworkUrl: 'https://www.upwork.com/freelancers/~017d47884cc6a6c3ac',
   portfolioSiteUrl: 'https://r-tag22.github.io/my_personal_site/index.html',
   intro:
-    'E-Commerce & TikTok Shop Operations Specialist architecting enterprise catalog systems, high-compliance product launches, and end-to-end backend fulfillment across Shopify, TikTok Shop, and Home Depot.',
+    'E-Commerce & TikTok Shop Operations Specialist architecting high-velocity catalog systems, zero-defect product launches, and multi-channel inventory synchronization across Shopify, TikTok Shop, Home Depot, and Amazon.',
   summary:
-    'E-commerce Operations Manager and Catalog Systems Specialist experienced in 25,000+ SKU variant matrices, strict TikTok Shop compliance (4.8/5.0 seller score), and leading a 4-person execution pod with 400–600 daily listing throughput across Shopify, WooCommerce, and Home Depot US.',
+    'E-Commerce Operations & Catalog Systems Specialist experienced in governing 25,000+ SKU variant matrices across 6 major retail channels, sustaining a 4.8 / 5.0★ TikTok Shop health score, and directing a 4-VA execution pod delivering 400–600 daily QA-validated listings.',
   internet: 'Converge Fiber 200 Mbps + Smart 5G backup',
   equipment: 'MacBook Air M1, Custom Ryzen 7 PC (32GB RAM), dual monitors, HD cam & noise-canceling audio',
   languages: [
@@ -199,28 +199,28 @@ export const CORE_SKILLS = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    title: 'Enterprise Catalog Systems & Matrices',
-    description: 'Architecting complex multi-attribute variant matrices (25K+ SKUs), nested metafields, and bulk flat-file CSV pipelines across Shopify, Home Depot, and Wayfair.',
+    title: 'Enterprise Catalog & Variant Architecture',
+    description: 'Structuring 25,000+ multi-attribute SKU matrices, nested metafields, and bulk CSV pipelines across Shopify, Home Depot US, Amazon, and Wayfair.',
     iconName: 'ShoppingBag',
-    tags: ['Shopify', 'Home Depot', 'WooCommerce', 'Variant Matrices'],
+    tags: ['Shopify', 'Home Depot US', 'Amazon', 'Wayfair'],
   },
   {
     title: 'TikTok Shop Operations & Compliance',
-    description: 'End-to-end Seller Center management, strict supplement/health compliance, FBT replenishment, dispatch SLAs, and dispute resolution maintaining a 4.8/5.0 score.',
+    description: 'End-to-end Seller Center governance, FBT replenishment forecasting, violation dispute resolution, and SLA management maintaining 4.8 / 5.0★ shop health.',
     iconName: 'FileText',
-    tags: ['TikTok Shop', 'FBT Logistics', 'SPS Health', 'Affiliate Ops'],
+    tags: ['TikTok Shop', 'FBT Forecasting', 'SPS Compliance', 'Dispute Ops'],
   },
   {
-    title: 'High-Velocity Pod Execution (4-VA)',
-    description: 'Commanding a dedicated 4-specialist execution pod delivering 400–600 QA-validated product listings per day for aggressive catalog rollouts.',
+    title: 'High-Velocity Execution Pod Leadership',
+    description: 'Directing a specialized 4-VA execution pod delivering 400–600 QA-validated product listings and catalog updates per day without bottlenecks.',
     iconName: 'Headphones',
-    tags: ['Pod Leadership', 'Bulk Publishing', 'QA Checklists', 'SOPs'],
+    tags: ['4-VA Pod Leadership', 'Daily QA Ops', 'Bulk Publishing', 'SOPs'],
   },
   {
-    title: 'Commercial Creative & Video Assets',
-    description: 'Batch Photoshop product retouching, pure-white cutout silhouettes, dimension schematics, and high-converting Reels/UGC in Premiere Pro and DaVinci Resolve.',
+    title: 'Commercial Asset & Merchandising Pipelines',
+    description: 'Batch Photoshop production, pure-white cutouts, technical dimension schematics, and short-form commerce creatives engineered for conversion.',
     iconName: 'Video',
-    tags: ['Photoshop Batch', 'DaVinci Resolve', 'Premiere Pro', 'Ad Creatives'],
+    tags: ['Photoshop Batch', 'Spec Schematics', 'Pure-White Cutouts', 'Commerce Creatives'],
   },
 ];
 
@@ -228,23 +228,41 @@ export const EXPERIENCES: JobExperience[] = [
   {
     title: 'TikTok Shop Operations Specialist',
     company: 'Remote DTC Brand (Dietary Supplements & Health)',
-    period: '2026 — Present',
+    period: '2026 – Present',
     featured: true,
     bullets: [
-      'Oversee daily TikTok Shop backend operations in high-scrutiny supplement niches, guaranteeing full adherence to platform health claims, nutritional labeling formatting, and documentation guidelines for 100% listing approvals.',
-      'Orchestrate FBT (Fulfilled by TikTok) inbound replenishment, monitor dispatch SLAs, and minimize order cancellation rates to maintain an elite 4.8 / 5.0 Shop Performance Score.',
-      'Drive GMV velocity through automated flash sales, discount coupon logic, affiliate sample logistics, and chargeback/dispute resolution.',
+      'Protected revenue continuity in a heavily regulated supplement niche by enforcing strict FDA/platform listing compliance, compliant nutrition labeling, and proactive violation appeals—maintaining 100% catalog uptime.',
+      'Sustained an elite 4.8 / 5.0 Shop Performance Score (SPS) by forecasting Fulfillment by TikTok (FBT) inbound replenishment, monitoring dispatch SLAs, and minimizing order cancellation rates.',
+      'Accelerated gross merchandise value (GMV) velocity through structured flash sale rollouts, targeted promotional vouchers, and affiliate creator sample logistics.',
+    ],
+  },
+  {
+    title: 'Multi-Store Shopify Operations Contractor',
+    company: 'Independent DTC E-Commerce Brands',
+    period: '2026',
+    featured: true,
+    bullets: [
+      'Standardized high-converting product page architectures, variant taxonomies, and rapid creative deployment workflows across multiple storefronts—cutting new product launch turnaround times significantly.',
     ],
   },
   {
     title: 'E-Commerce Specialist & Catalog Systems Lead',
     company: 'Willow Bath and Vanity Inc.',
-    period: 'Feb 2022 — Apr 2026',
+    period: 'Feb 2022 – Apr 2026',
     featured: true,
     bullets: [
-      'Engineered and maintained complex multi-attribute catalogs exceeding 25,000+ variants (wood finishes, countertop cuts, custom hardware) across Shopify, WooCommerce, and Home Depot US.',
-      'Architected bulk CSV ingestion templates, nested metafield mappings, and SEO tags, eradicating catalog inconsistencies across 3 retail channels.',
-      'Directed batch Photoshop actions for thousands of luxury SKUs—producing pristine pure-white product cutouts, dimensional schematics, and web-compressed imagery.',
+      'Architected and governed a 25,000+ variant luxury catalog (custom wood finishes, countertop cuts, hardware configurations) across 6 major retail channels: Shopify, WooCommerce, Home Depot US (IDM & CommerceHub), Amazon, Wayfair, and Etsy.',
+      'Eliminated cross-channel overselling and listing rejections by engineering bulk CSV ingestion templates, nested metafield mappings, and automated Finale Inventory sync workflows.',
+      'Directed batch Photoshop production pipelines for thousands of SKUs, delivering pure-white cutouts, technical dimension schematics, and web-optimized imagery.',
+    ],
+  },
+  {
+    title: 'Data Operations & Lead Intelligence Specialist',
+    company: 'Commercial Property & Acquisition Teams',
+    period: '2019 – Mar 2021',
+    featured: false,
+    bullets: [
+      'Built automated Google Sheets verification pipelines using macros, VLOOKUP, and VBA alongside GIS and Secretary of State databases to deliver clean, high-intent commercial datasets for outbound acquisition teams.',
     ],
   },
 ];

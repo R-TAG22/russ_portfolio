@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Sparkles,
   Award,
@@ -7,7 +7,12 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { EXPERIENCES } from '../data/portfolioData';
-import { AboutPortrait } from './AboutPortrait';
+import {
+  AboutPortrait,
+  AboutPortraitSlide,
+  ABOUT_PORTRAIT_SLIDES,
+} from './AboutPortrait';
+import { contentService } from '../cms/services/ContentServiceFactory';
 
 interface AboutPageProps {
   onOpenHire: () => void;
@@ -15,6 +20,68 @@ interface AboutPageProps {
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHire, onGoToWork }) => {
+  const [portraitSlides, setPortraitSlides] = useState<AboutPortraitSlide[]>(ABOUT_PORTRAIT_SLIDES);
+  const [slideIntervalMs, setSlideIntervalMs] = useState<number>(3600);
+
+  useEffect(() => {
+    const loadAboutMedia = async () => {
+      try {
+        const aboutPage = await contentService.getPageBySlug('about');
+        if (!aboutPage?.sections) return;
+
+        for (const row of aboutPage.sections) {
+          for (const col of row.columns || []) {
+            for (const el of col.elements || []) {
+              if (el.type === 'profileCard' && el.content?.type === 'profileCard') {
+                const data = el.content.data;
+                if (typeof data.slideIntervalMs === 'number' && data.slideIntervalMs >= 1800) {
+                  setSlideIntervalMs(data.slideIntervalMs);
+                }
+
+                if (Array.isArray(data.carouselImages) && data.carouselImages.length > 0) {
+                  const mapped: AboutPortraitSlide[] = data.carouselImages
+                    .filter((img) => img && img.url && img.url.trim().length > 0)
+                    .map((img, idx) => ({
+                      id: img.id || `cms-about-slide-${idx}`,
+                      src: img.url,
+                      alt: img.alt || data.name || 'Russell Taga-an Portrait',
+                      imageClassName: 'object-[50%_20%] scale-105',
+                    }));
+                  if (mapped.length > 0) {
+                    setPortraitSlides(mapped);
+                    return;
+                  }
+                } else if (
+                  data.imageUrl &&
+                  data.imageUrl.trim().length > 0 &&
+                  data.imageUrl !== 'https://avatars.githubusercontent.com/u/121448425?v=4'
+                ) {
+                  setPortraitSlides([
+                    {
+                      id: 'cms-about-primary',
+                      src: data.imageUrl,
+                      alt: data.name || 'Russell Taga-an Portrait',
+                      imageClassName: 'object-[50%_20%] scale-105',
+                    },
+                  ]);
+                  return;
+                }
+              }
+            }
+          }
+        }
+      } catch {
+        // Fallback to ABOUT_PORTRAIT_SLIDES
+      }
+    };
+
+    loadAboutMedia();
+    window.addEventListener('content_service_pages_updated', loadAboutMedia);
+    return () => {
+      window.removeEventListener('content_service_pages_updated', loadAboutMedia);
+    };
+  }, []);
+
   return (
     <div
       id="about-page"
@@ -32,6 +99,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHire, onGoToWork }) 
           <div className="w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] lg:w-[400px] lg:h-[400px] xl:w-[460px] xl:h-[460px] max-w-full flex items-center justify-center">
             <AboutPortrait
               className="w-full h-full"
+              slides={portraitSlides}
+              intervalMs={slideIntervalMs}
               enableRandomShapeInteraction={true}
             />
           </div>
@@ -44,13 +113,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHire, onGoToWork }) 
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#BCD5E6] shadow-xs text-xs font-bold text-[#1E3A5F] mb-1.5 backdrop-blur-xs select-none">
               <span className="w-2 h-2 rounded-full bg-[#0EA5E9] shadow-[0_0_8px_#38BDF8] animate-pulse" />
-              <span>Available for High-Growth DTC Brands & Multi-Channel Ops</span>
+              <span>Available for E-Commerce Operations Roles</span>
             </div>
             <h1 className="font-urbanist font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#1E3A5F] tracking-tight leading-tight">
               Hi, I'm Russell Taga-an.
             </h1>
             <p className="text-xs sm:text-sm md:text-[14px] text-[#1E3A5F]/90 font-medium leading-relaxed mt-1">
-              E-Commerce & TikTok Shop Operations Specialist architecting enterprise catalog systems, high-compliance product launches, and end-to-end backend fulfillment across Shopify, TikTok Shop, and Home Depot.
+              E-Commerce Operations & Catalog Systems Specialist driving catalog accuracy, marketplace compliance, and backend fulfillment efficiency for high-growth DTC and multi-channel brands.
             </p>
           </div>
 
@@ -64,7 +133,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenHire, onGoToWork }) 
                 <span className="uppercase tracking-wider text-[11px] text-[#2D5D86]">Executive Background & Architecture</span>
               </div>
               <p>
-                I engineer high-efficiency backend operations and catalog architectures for 7-figure e-commerce brands. From configuring massive <strong>25,000+ variant matrices</strong> with multi-attribute logic (finishes, materials, custom specifications) for luxury brands like <strong>Willow Bath and Vanity</strong>, to maintaining rigorous compliance and a <strong>4.8/5.0 seller health score on TikTok Shop</strong>, I eliminate the catalog errors, listing rejections, and inventory bottlenecks that stall scale.
+                I build and govern the backend catalog and marketplace infrastructure that allows 7-figure e-commerce brands to scale without operational bottlenecks. From architecting <strong>25,000+ multi-attribute product matrices</strong> across Shopify, Home Depot US, and Amazon to safeguarding a <strong>4.8★ Shop Performance Score</strong> in high-scrutiny TikTok Shop categories, I eliminate listing rejections, stock discrepancies, and launch delays.
               </p>
             </div>
             {/* 2. Verified Experience Timeline Cards - All visible with zero inner scroll */}

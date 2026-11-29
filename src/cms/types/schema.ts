@@ -201,8 +201,16 @@ export interface ClientMarqueeContent {
   speed?: 'normal' | 'slow' | 'fast';
 }
 
+export interface ProfileCarouselPhoto {
+  id: string;
+  url: string;
+  alt?: string;
+}
+
 export interface ProfileCardContent {
   imageUrl: string;
+  carouselImages?: ProfileCarouselPhoto[];
+  slideIntervalMs?: number;
   name: string;
   caption: string;
   statusText?: string;
